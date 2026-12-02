@@ -200,9 +200,20 @@ button { font: inherit; color: inherit; }
 .alert.good { background: var(--good-bg); } .alert.good svg { color: var(--good); }
 .alert.warn { background: var(--warn-bg); } .alert.warn svg { color: var(--warn); }
 .alert.danger { background: var(--danger-bg); } .alert.danger svg { color: var(--danger); }
-.benefits { display: flex; flex-wrap: wrap; gap: 5px; }
+.alert.note { background: var(--surface2); } .alert.note svg { color: var(--info); }
+.alert .ev { margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; white-space: nowrap; background: var(--surface); color: var(--text-dim); vertical-align: 1px; }
+.alert .src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 3px; }
+.alert .src:empty { display: none; }
+.cite { display: inline-grid; place-items: center; min-width: 22px; height: 19px; padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--surface); color: var(--accent); text-decoration: none; transition: background-color .15s; }
+.cite:hover { background: var(--accent-soft); }
+.cite:focus-visible, .kref:focus-visible, .know-link:focus-visible, .navpill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.know-link { all: unset; cursor: pointer; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); }
+.know-link:hover { color: var(--text); }
+.benefits { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.benefits .sub-lbl { margin: 0 2px 0 0; }
 .benefit { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
 .d-foot { font-size: 11.5px; color: var(--text-muted); text-align: center; }
+.d-foot::first-letter { text-transform: uppercase; }
 
 /* taste: verdict line + radar of 8 sensory axes */
 .t-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -247,6 +258,35 @@ button { font: inherit; color: inherit; }
 .pager button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
 .pager button.on::before { background: var(--accent); }
 .p-empty { grid-column: 1 / -1; color: var(--text-muted); font-size: 13.5px; padding: 8px 2px; }
+
+/* ---------- Knowledge: topic pills, fact cards with numbered citations, a reference list; paged, never scrolled ---------- */
+.navpill { all: unset; cursor: pointer; flex: none; height: 36px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 13.5px; color: var(--text-dim); white-space: nowrap; transition: background-color .15s, color .15s; }
+.navpill:hover { color: var(--text); background: var(--accent-soft); }
+.navpill[aria-pressed="true"] { color: var(--text); background: var(--accent-soft); font-weight: 600; }
+.know-view { flex: 1; min-height: 0; display: flex; padding: 4px 18px 0; }
+.know-view[hidden] { display: none; }
+body.on-know .main { display: none; }
+.know-card { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 22px 14px; }
+.know-head { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.know-head h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1; color: var(--accent); }
+.know-note { margin-left: auto; font-size: 12px; color: var(--text-muted); }
+.kfacts { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-rows: 172px; gap: 12px; align-content: start; overflow: hidden; }
+.kfacts[hidden], .krefs[hidden] { display: none; }
+.kfact { min-height: 0; overflow: hidden; background: var(--surface2); border-radius: 14px; padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+.kfact.off, .kref.off { display: none; }
+.kfact .kh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.kfact h3 { font-size: 14.5px; line-height: 1.25; }
+.kfact .kv { flex: none; font-size: 14.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kfact p { font-size: 13px; line-height: 1.42; color: var(--text-dim); }
+.kfact .cites { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.kfact .cite { min-width: 24px; height: 22px; font-size: 11.5px; }
+.kfact .fixed { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--good-bg); color: var(--good); }
+.krefs { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 68px; gap: 8px 14px; align-content: start; overflow: hidden; }
+.kref { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; padding: 9px 12px; border-radius: 12px; background: var(--surface2); color: var(--text); text-decoration: none; font-size: 12.5px; line-height: 1.4; transition: background-color .15s; }
+.kref:hover { background: var(--card-hover); }
+.kref b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.kref span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (max-width: 899px) { .navpill, .know-link, .d-foot.wide, .d-foot .wide { display: none; } }
 
 /* reserve the shared footer's final height so nothing jumps when its script arrives */
 #scn-footer { flex: none; min-height: 56px; }
@@ -314,6 +354,7 @@ button { font: inherit; color: inherit; }
       <input id="q" type="search" placeholder="Search ingredients" autocomplete="off" aria-label="Search ingredients">
     </div>
     <button class="iconbtn search-open" id="searchOpen" type="button" aria-label="Search" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="navpill" id="knowBtn" type="button" aria-pressed="false" title="What the numbers and notes rest on">Knowledge</button>
     <button class="iconbtn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <button class="cta" id="sampleBtn" type="button"><span class="long">Mix a sample drink</span><span class="short">Sample</span></button>
   </div>
@@ -349,306 +390,463 @@ button { font: inherit; color: inherit; }
   </section>
 </main>
 
+<!-- Knowledge: what the app's numbers and notes rest on, with references (wide screens only) -->
+<section class="know-view" id="know" aria-label="Knowledge" hidden>
+  <div class="card know-card">
+    <div class="know-head">
+      <h2>Knowledge</h2>
+      <div class="pills" id="kTopics" role="tablist" aria-label="Topic"></div>
+      <span class="know-note">What studies found and where each number comes from. Not medical advice.</span>
+    </div>
+    <div class="kfacts" id="kFacts" data-stretch="240"></div>
+    <div class="krefs" id="kRefs" data-stretch="84" hidden></div>
+    <div class="pager" id="kPager"></div>
+  </div>
+</section>
+
 <div id="scn-footer"></div>
 <script async src="https://cdn.sankhacooray.com/js/sankha-footer.js" data-site="mixlab.sankhacooray.com" data-tagline="a drink innovation lab · not medical advice"></script>
 
 <script>
 // ====================== INGREDIENT DATABASE ======================
+// Macros and micros: USDA FoodData Central values for the serving shown (`fdc` = FDC ID; SR Legacy unless noted).
+// Matcha has no generic USDA entry and uses Japan's Standard Tables of Food Composition (item 16035).
+// Compounds (mg per serving) are kept only where a published figure could be checked; see the Knowledge view (REFS, KNOW).
+// `findings` are what studies found, with the strength of the evidence: good | some | weak | link (association only).
 const INGREDIENTS = [
   // FRUITS
-  { id:'avocado', name:'Avocado', emoji:'🥑', cat:'Fruits', serving:'½ fruit (68g)', g:68,
-    macros:{cal:114,protein:1.3,fat:10.5,carb:6,fiber:4.6,sugar:0.2},
-    micros:{vitK:14,vitC:7,vitE:1.3,vitB6:0.2,folate:58,potassium:345,magnesium:20,copper:0.12},
-    compounds:{glutathione:15,betaSitosterol:57,lutein:0.18,oleicAcid:6700},
-    color:'#4a7a2e', benefits:['Heart health','Nutrient absorption','Anti-inflammatory'],
-    warnings:[{cond:'Blood thinners (Warfarin)',note:'High Vitamin K may interfere with anticoagulants',type:'warn'}]
-  },
-  { id:'blueberry', name:'Blueberry', emoji:'🫐', cat:'Fruits', serving:'¾ cup (111g)', g:111,
-    macros:{cal:63,protein:0.8,fat:0.4,carb:16,fiber:2.7,sugar:11},
-    micros:{vitC:13,vitK:20,manganese:0.5,vitB6:0.04,potassium:90},
-    compounds:{anthocyanins:163,pterostilbene:0.5,quercetin:3.1,chlorogenicAcid:42},
-    color:'#3b2478', benefits:['Antioxidant powerhouse','Brain health','Blood sugar regulation'],
+  { id:'avocado', name:'Avocado', emoji:'🥑', cat:'Fruits', serving:'½ fruit (68g)', g:68, fdc:171705,
+    macros:{cal:109,protein:1.4,fat:10,carb:5.8,fiber:4.6,sugar:0.4,sat:1.4},
+    micros:{vitC:6.8,vitK:14,vitE:1.4,vitB6:0.17,vitB3:1.2,folate:55,potassium:330,magnesium:20,manganese:0.1,zinc:0.44,copper:0.13,phosphorus:35,riboflavin:0.09},
+    compounds:{oleicAcid:6170,betaSitosterol:52,lutein:0.18,betaCarotene:0.04},
+    color:'#4a7a2e',
+    findings:[{t:'Its fat raised carotenoid absorption from salad in a small trial', ev:'some', refs:['unlu2005']}],
     warnings:[]
   },
-  { id:'banana', name:'Banana', emoji:'🍌', cat:'Fruits', serving:'1 medium (118g)', g:118,
-    macros:{cal:105,protein:1.3,fat:0.4,carb:27,fiber:3.1,sugar:14},
-    micros:{vitC:10,vitB6:0.4,potassium:422,manganese:0.3,magnesium:32},
-    compounds:{dopamine:2.5,serotonin:1.4,tryptophan:11,resistantStarch:4800},
-    color:'#f5d76e', benefits:['Energy boost','Muscle recovery','Mood support'],
-    warnings:[{cond:'Kidney disease',note:'Very high potassium — dangerous with impaired kidney function',type:'warn'}]
+  { id:'blueberry', name:'Blueberry', emoji:'🫐', cat:'Fruits', serving:'¾ cup (111g)', g:111, fdc:171711,
+    macros:{cal:63,protein:0.8,fat:0.4,carb:16.1,fiber:2.7,sugar:11.1,sat:0},
+    micros:{vitC:11,vitK:21,vitE:0.63,vitB6:0.06,potassium:85,manganese:0.37,copper:0.06},
+    compounds:{anthocyanins:181,quercetin:4},
+    color:'#3b2478', findings:[], warnings:[]
   },
-  { id:'mango', name:'Mango', emoji:'🥭', cat:'Fruits', serving:'½ cup (83g)', g:83,
-    macros:{cal:50,protein:0.7,fat:0.3,carb:12.5,fiber:1.3,sugar:11},
-    micros:{vitA:54,vitC:30,folate:36,vitB6:0.1,vitE:0.8},
-    compounds:{mangiferin:4.1,betaCarotene:640,zeaxanthin:0.02,gallicAcid:7},
-    color:'#f5a623', benefits:['Eye health','Immune support','Skin health'],
-    warnings:[{cond:'Diabetes (Type 2)',note:'High glycemic index — monitor blood sugar',type:'warn'}]
+  { id:'banana', name:'Banana', emoji:'🍌', cat:'Fruits', serving:'1 medium (118g)', g:118, fdc:173944,
+    macros:{cal:105,protein:1.3,fat:0.4,carb:26.9,fiber:3.1,sugar:14.4,sat:0.1},
+    micros:{vitC:10,vitB6:0.43,vitB3:0.78,folate:24,potassium:422,magnesium:32,manganese:0.32,copper:0.09,riboflavin:0.09},
+    compounds:{tryptophan:11},
+    color:'#f5d76e', findings:[], warnings:[]
   },
-  { id:'strawberry', name:'Strawberry', emoji:'🍓', cat:'Fruits', serving:'1 cup (150g)', g:150,
-    macros:{cal:49,protein:1,fat:0.5,carb:12,fiber:3,sugar:7.4},
-    micros:{vitC:89,manganese:0.6,folate:36,potassium:233},
-    compounds:{ellagicAcid:20,pelargonidin:25,fisetin:5.5,quercetin:1.1},
-    color:'#e23e57', benefits:['Immune boost','Anti-aging','Heart health'],
-    warnings:[]
+  { id:'mango', name:'Mango', emoji:'🥭', cat:'Fruits', serving:'½ cup (83g)', g:83, fdc:169910,
+    macros:{cal:50,protein:0.7,fat:0.3,carb:12.4,fiber:1.3,sugar:11.4,sat:0.1},
+    micros:{vitC:30,vitK:3.5,vitE:0.75,vitA:45,vitB6:0.1,vitB3:0.56,folate:36,potassium:139,copper:0.09},
+    compounds:{betaCarotene:0.53},
+    color:'#f5a623', findings:[], warnings:[]
   },
-  { id:'pineapple', name:'Pineapple', emoji:'🍍', cat:'Fruits', serving:'½ cup (82g)', g:82,
-    macros:{cal:41,protein:0.4,fat:0.1,carb:11,fiber:1.2,sugar:8},
-    micros:{vitC:40,manganese:0.8,vitB6:0.1,thiamin:0.06},
-    compounds:{bromelain:120,ferulic:2.1,betaCarotene:0.02},
-    color:'#f7dc6f', benefits:['Digestion aid','Anti-inflammatory','Immune support'],
-    warnings:[{cond:'GERD / Acid reflux',note:'High acidity may worsen symptoms',type:'warn'}]
+  { id:'strawberry', name:'Strawberry', emoji:'🍓', cat:'Fruits', serving:'1 cup (150g)', g:150, fdc:167762,
+    macros:{cal:48,protein:1,fat:0.4,carb:11.5,fiber:3,sugar:7.3,sat:0},
+    micros:{vitC:88,vitK:3.3,vitE:0.43,vitB6:0.07,vitB3:0.58,folate:36,iron:0.61,potassium:230,magnesium:20,manganese:0.58,copper:0.07,phosphorus:36},
+    compounds:{anthocyanins:40},
+    color:'#e23e57', findings:[], warnings:[]
+  },
+  { id:'pineapple', name:'Pineapple', emoji:'🍍', cat:'Fruits', serving:'½ cup (82g)', g:82, fdc:169124,
+    macros:{cal:41,protein:0.4,fat:0.1,carb:10.7,fiber:1.1,sugar:8.1,sat:0},
+    micros:{vitC:39,vitB6:0.09,vitB3:0.41,folate:15,potassium:89,manganese:0.76,copper:0.09,thiamin:0.06},
+    compounds:{},
+    color:'#f7dc6f', findings:[], warnings:[]
   },
 
   // DAIRY & ALT-MILK
-  { id:'almond_milk', name:'Almond Milk', emoji:'🥛', cat:'Dairy & Alt-Milk', serving:'1 cup (240ml)', g:240,
-    macros:{cal:30,protein:1,fat:2.5,carb:1,fiber:0.5,sugar:0},
-    micros:{vitE:7.4,vitD:2.4,calcium:450,potassium:170},
-    compounds:{alphaTocopherol:7.4},
-    color:'#f0e6d3', benefits:['Low calorie','Bone health','Lactose-free'],
-    warnings:[{cond:'Nut allergy',note:'Contains tree nuts — severe allergic reaction risk',type:'danger'}]
+  { id:'almond_milk', name:'Almond Milk', emoji:'🥛', cat:'Dairy & Alt-Milk', serving:'1 cup (240ml)', g:240, fdc:174832,
+    macros:{cal:36,protein:1,fat:2.3,carb:3.1,fiber:0.5,sugar:1.9,sat:0.2},
+    micros:{vitE:15,vitD:2.4,calcium:442,iron:0.67,potassium:161,magnesium:14,manganese:0.1,copper:0.05,sodium:173},
+    compounds:{},
+    color:'#f0e6d3', findings:[],
+    warnings:[{cond:'Tree-nut allergy',note:'Almond is a tree nut, one of the nine major food allergens.',type:'danger',refs:['fda']}]
   },
-  { id:'oat_milk', name:'Oat Milk', emoji:'🥛', cat:'Dairy & Alt-Milk', serving:'1 cup (240ml)', g:240,
-    macros:{cal:120,protein:3,fat:5,carb:16,fiber:2,sugar:7},
-    micros:{calcium:350,vitD:3.6,vitA:20,iron:1.8},
-    compounds:{betaGlucan:1700,avenanthramides:3.2},
-    color:'#e8dcc8', benefits:['Cholesterol reduction','Gut health','Sustained energy'],
-    warnings:[{cond:'Celiac disease',note:'May contain gluten traces from processing',type:'warn'}]
+  { id:'oat_milk', name:'Oat Milk', emoji:'🥛', cat:'Dairy & Alt-Milk', serving:'1 cup (240ml)', g:240, fdc:2257046,   // Foundation Foods
+    macros:{cal:116,protein:1.9,fat:6.6,carb:12.2,fiber:0,sugar:5.6,sat:0},
+    micros:{vitA:203,vitD:4.1,vitB12:1.2,calcium:355,iron:0.63,potassium:355,magnesium:14,manganese:0.3,copper:0.06,phosphorus:214,sodium:101,thiamin:0.1,riboflavin:0.67},
+    compounds:{},
+    color:'#e8dcc8', findings:[],
+    warnings:[{cond:'Coeliac disease',note:'Commercial oats are often contaminated with gluten from other grains. Look for a gluten-free label.',type:'warn',refs:['koerner2011']}]
   },
-  { id:'greek_yogurt', name:'Greek Yogurt', emoji:'🥄', cat:'Dairy & Alt-Milk', serving:'¾ cup (170g)', g:170,
-    macros:{cal:100,protein:17,fat:0.7,carb:6,fiber:0,sugar:4},
-    micros:{calcium:187,vitB12:1.3,phosphorus:229,potassium:240,zinc:1.1},
-    compounds:{probiotics:1e9,casein:11000,wheyProtein:3400,cla:12},
-    color:'#faf8f2', benefits:['Gut health','Muscle recovery','Bone strength'],
-    warnings:[{cond:'Lactose intolerance',note:'Contains lactose — may cause GI distress',type:'warn'}]
+  { id:'greek_yogurt', name:'Greek Yogurt', emoji:'🥄', cat:'Dairy & Alt-Milk', serving:'¾ cup (170g)', g:170, fdc:170894,
+    macros:{cal:100,protein:17.3,fat:0.7,carb:6.1,fiber:0,sugar:5.5,sat:0.2},
+    micros:{vitB6:0.11,vitB12:1.3,folate:12,calcium:187,potassium:240,magnesium:19,zinc:0.88,phosphorus:230,sodium:61,riboflavin:0.47,selenium:16},
+    compounds:{lactose:4320},
+    color:'#faf8f2', findings:[],
+    warnings:[{cond:'Milk allergy',note:'Milk is one of the nine major food allergens.',type:'danger',refs:['fda']},
+              {cond:'Lactose intolerance',note:'About 4 g of lactose a serving. Many people with intolerance manage about 12 g at a time, and yogurt is lower in lactose than milk.',type:'warn',refs:['usda','niddk']}]
   },
-  { id:'coconut_milk', name:'Coconut Milk', emoji:'🥥', cat:'Dairy & Alt-Milk', serving:'½ cup (120ml)', g:120,
-    macros:{cal:230,protein:2.3,fat:24,carb:6,fiber:2.2,sugar:3.3},
-    micros:{manganese:1.1,copper:0.3,iron:1.6,magnesium:44,phosphorus:100},
-    compounds:{lauricAcid:5500,capricAcid:1200,mct:7200},
-    color:'#fdfbf5', benefits:['Quick energy (MCTs)','Antimicrobial','Skin health'],
-    warnings:[{cond:'High cholesterol',note:'Very high in saturated fat — use sparingly',type:'warn'}]
+  { id:'coconut_milk', name:'Coconut Milk', emoji:'🥥', cat:'Dairy & Alt-Milk', serving:'½ cup canned (113g)', g:113, fdc:170173,
+    macros:{cal:223,protein:2.3,fat:24.1,carb:3.2,fiber:2.5,sugar:3.8,sat:21.4},   // fibre and sugar from the raw entry (FDC 170172); the canned entry lists neither
+    micros:{vitB3:0.72,folate:16,iron:3.7,potassium:249,magnesium:52,manganese:0.87,zinc:0.63,copper:0.25,phosphorus:108,sodium:15},
+    compounds:{lauricAcid:10700,caprylicAcid:1680,capricAcid:1350},
+    color:'#fdfbf5', findings:[], warnings:[]
   },
 
-  // SUPERFOODS & SPICES
-  { id:'turmeric', name:'Turmeric', emoji:'🟡', cat:'Superfoods', serving:'½ tsp (1.5g)', g:1.5,
-    macros:{cal:4,protein:0.1,fat:0.1,carb:1,fiber:0.3,sugar:0},
-    micros:{iron:0.6,manganese:0.1},
-    compounds:{curcumin:47,turmerone:3.2,demethoxycurcumin:8},
-    color:'#e8a317', benefits:['Potent anti-inflammatory','Antioxidant','Joint health'],
-    warnings:[{cond:'Gallstones',note:'Stimulates bile production — may worsen gallbladder issues',type:'warn'},
-              {cond:'Blood thinners',note:'Has anticoagulant properties — may increase bleeding risk',type:'warn'}]
+  // ADD-INS: SPICES AND POWDERS
+  { id:'turmeric', name:'Turmeric', emoji:'🟡', cat:'Add-ins', serving:'½ tsp (1.5g)', g:1.5, fdc:172231,
+    macros:{cal:5,protein:0.1,fat:0,carb:1,fiber:0.3,sugar:0,sat:0},
+    micros:{iron:0.82,potassium:31,manganese:0.3},
+    compounds:{curcumin:47},
+    color:'#e8a317',
+    findings:[{t:'Knee arthritis pain: early trials of supplements are positive, not conclusive', ev:'weak', refs:['nccihturmeric']}],
+    warnings:[{cond:'Gallstones',note:'In one small study 20 mg of curcumin made the gallbladder contract.',type:'warn',refs:['rasyid1999']}]
   },
-  { id:'black_pepper', name:'Black Pepper', emoji:'⚫', cat:'Superfoods', serving:'1 pinch (0.3g)', g:0.3,
-    macros:{cal:1,protein:0,fat:0,carb:0.2,fiber:0.1,sugar:0},
-    micros:{manganese:0.02},
-    compounds:{piperine:16,betaCaryophyllene:2.5},
-    color:'#2d2d2d', benefits:['Enhances curcumin absorption 2000%','Digestive aid','Antioxidant'],
+  { id:'black_pepper', name:'Black Pepper', emoji:'⚫', cat:'Add-ins', serving:'1 pinch (0.3g)', g:0.3, fdc:170931,
+    macros:{cal:1,protein:0,fat:0,carb:0.2,fiber:0.1,sugar:0,sat:0},
+    micros:{},
+    compounds:{piperine:13},
+    color:'#2d2d2d', findings:[], warnings:[]
+  },
+  { id:'ginger', name:'Ginger', emoji:'🫚', cat:'Add-ins', serving:'1 tsp grated (2g)', g:2, fdc:169231,
+    macros:{cal:2,protein:0,fat:0,carb:0.4,fiber:0,sugar:0,sat:0},
+    micros:{},
+    compounds:{},
+    color:'#d4a855',
+    findings:[{t:'Eased nausea in pregnancy across 12 trials, mostly of supplements', ev:'some', refs:['viljoen2014','nccihginger']}],
     warnings:[]
   },
-  { id:'ginger', name:'Ginger', emoji:'🫚', cat:'Superfoods', serving:'1 tsp grated (2g)', g:2,
-    macros:{cal:2,protein:0,fat:0,carb:0.4,fiber:0.1,sugar:0},
-    micros:{potassium:8,magnesium:1},
-    compounds:{gingerol:4.8,shogaol:0.6,zingerone:0.3,zingiberene:1.2},
-    color:'#d4a855', benefits:['Anti-nausea','Anti-inflammatory','Immune boost'],
-    warnings:[{cond:'Blood thinners',note:'May increase bleeding risk when combined with anticoagulants',type:'warn'}]
+  { id:'cinnamon', name:'Cinnamon', emoji:'🟤', cat:'Add-ins', serving:'½ tsp (1.3g)', g:1.3, fdc:171320,
+    macros:{cal:3,protein:0.1,fat:0,carb:1,fiber:0.7,sugar:0,sat:0},
+    micros:{manganese:0.23},
+    compounds:{coumarin:3.9},   // cassia average, about 3000 mg/kg (BfR); Ceylon cinnamon has very little
+    color:'#8B4513', findings:[], warnings:[]
   },
-  { id:'cinnamon', name:'Cinnamon', emoji:'🟤', cat:'Superfoods', serving:'½ tsp (1.3g)', g:1.3,
-    macros:{cal:3,protein:0.1,fat:0,carb:1,fiber:0.7,sugar:0},
-    micros:{calcium:13,manganese:0.2,iron:0.1},
-    compounds:{cinnamaldehyde:22,coumarin:0.8,eugenol:1.5,proanthocyanidins:5},
-    color:'#8B4513', benefits:['Blood sugar regulation','Antimicrobial','Brain function'],
-    warnings:[{cond:'Liver conditions',note:'Cassia cinnamon contains coumarin — hepatotoxic in excess',type:'warn'}]
+  { id:'matcha', name:'Matcha', emoji:'🍵', cat:'Add-ins', serving:'1 tsp (2g)', g:2, fdc:null,   // Japan food composition tables, item 16035
+    macros:{cal:5,protein:0.6,fat:0.1,carb:0.8,fiber:0.8,sugar:0,sat:0},
+    micros:{vitK:58,vitA:48,folate:24,iron:0.34,potassium:54},
+    compounds:{caffeine:64,lTheanine:20,egcg:110},   // caffeine 19–44 mg/g; theanine and EGCG are rough estimates
+    color:'#5d8a3c',
+    findings:[{t:'Caffeine improved alertness in trials at 50 mg and more', ev:'good', refs:['owen2008','camfield2014']}],
+    warnings:[]
   },
-  { id:'matcha', name:'Matcha', emoji:'🍵', cat:'Superfoods', serving:'1 tsp (2g)', g:2,
-    macros:{cal:5,protein:0.6,fat:0.1,carb:0.6,fiber:0.4,sugar:0},
-    micros:{vitC:1.2,vitA:1.6,iron:0.3,potassium:27},
-    compounds:{lTheanine:14,caffeine:34,egcg:60,chlorophyll:10,catechins:100},
-    color:'#5d8a3c', benefits:['Calm focus','Fat oxidation','Rich in EGCG antioxidant'],
-    warnings:[{cond:'Anxiety disorders',note:'Contains caffeine — may increase anxiety symptoms',type:'warn'},
-              {cond:'Iron deficiency',note:'Catechins may inhibit iron absorption',type:'warn'}]
-  },
-  { id:'spirulina', name:'Spirulina', emoji:'🟢', cat:'Superfoods', serving:'1 tsp (3g)', g:3,
-    macros:{cal:9,protein:1.7,fat:0.2,carb:0.7,fiber:0.1,sugar:0},
-    micros:{iron:0.6,vitB12:0.2,vitK:0.8,copper:0.02,manganese:0.06},
-    compounds:{phycocyanin:50,chlorophyll:3.6,betaCarotene:0.4,gla:25},
-    color:'#1a5c34', benefits:['Complete protein','Heavy metal detox','Immune modulation'],
-    warnings:[{cond:'Autoimmune conditions',note:'Stimulates immune system — may worsen autoimmune flares',type:'danger'},
-              {cond:'PKU (Phenylketonuria)',note:'Contains phenylalanine',type:'danger'}]
+  { id:'spirulina', name:'Spirulina', emoji:'🟢', cat:'Add-ins', serving:'1 tsp (3g)', g:3, fdc:170495,
+    macros:{cal:9,protein:1.7,fat:0.2,carb:0.7,fiber:0.1,sugar:0.1,sat:0.1},
+    micros:{iron:0.85,potassium:41,copper:0.18,sodium:32,thiamin:0.07,riboflavin:0.11},
+    compounds:{},
+    color:'#1a5c34', findings:[],
+    warnings:[{cond:'Autoimmune conditions',note:'MedlinePlus: blue-green algae might make the immune system more active, so it is best avoided.',type:'warn',refs:['medlinealgae']},
+              {cond:'Product quality',note:'Contaminated blue-green algae can damage the liver. Use only products tested free of microcystins and heavy metals.',type:'warn',refs:['medlinealgae']}]
   },
 
   // SWEETENERS
-  { id:'honey', name:'Honey', emoji:'🍯', cat:'Sweeteners', serving:'1 tbsp (21g)', g:21,
-    macros:{cal:64,protein:0.1,fat:0,carb:17,fiber:0,sugar:17},
+  { id:'honey', name:'Honey', emoji:'🍯', cat:'Sweeteners', serving:'1 tbsp (21g)', g:21, fdc:169640,
+    macros:{cal:64,protein:0.1,fat:0,carb:17.3,fiber:0,sugar:17.2,sat:0},
     micros:{},
-    compounds:{chrysin:0.5,pinocembrin:0.3,methylglyoxal:0.2,hydrogenPeroxide:0.1},
-    color:'#d4a017', benefits:['Antimicrobial','Cough suppressant','Wound healing'],
-    warnings:[{cond:'Diabetes',note:'Pure sugar — spikes blood glucose rapidly',type:'warn'},
-              {cond:'Infants under 1 year',note:'Risk of infant botulism — NEVER give to babies',type:'danger'}]
+    compounds:{},
+    color:'#d4a017',
+    findings:[{t:'Probably eases cough in children over one, across six trials', ev:'some', refs:['oduwole2018']}],
+    warnings:[{cond:'Babies under 1 year',note:'Honey can carry botulism spores. The CDC says not to give it to a child younger than one.',type:'danger',refs:['cdc']}]
   },
-  { id:'maple_syrup', name:'Maple Syrup', emoji:'🍁', cat:'Sweeteners', serving:'1 tbsp (20g)', g:20,
-    macros:{cal:52,protein:0,fat:0,carb:13,fiber:0,sugar:12},
-    micros:{manganese:0.7,zinc:0.4,calcium:13,potassium:42},
-    compounds:{quebecol:0.2,inulin:0.1},
-    color:'#a0522d', benefits:['Rich in manganese','Antioxidant properties','Lower glycemic than sugar'],
-    warnings:[{cond:'Diabetes',note:'Still high sugar — monitor blood glucose',type:'warn'}]
+  { id:'maple_syrup', name:'Maple Syrup', emoji:'🍁', cat:'Sweeteners', serving:'1 tbsp (20g)', g:20, fdc:169661,
+    macros:{cal:52,protein:0,fat:0,carb:13.4,fiber:0,sugar:12.1,sat:0},
+    micros:{potassium:42,manganese:0.58,zinc:0.29,riboflavin:0.25},
+    compounds:{},
+    color:'#a0522d', findings:[], warnings:[]
   },
 
   // NUTS & SEEDS
-  { id:'chia', name:'Chia Seeds', emoji:'⚪', cat:'Nuts & Seeds', serving:'2 tbsp (28g)', g:28,
-    macros:{cal:138,protein:4.7,fat:8.7,carb:12,fiber:9.8,sugar:0},
-    micros:{calcium:179,phosphorus:244,manganese:0.8,magnesium:95,zinc:1.3},
-    compounds:{ala:5000,quercetin:1.2,kaempferol:0.5},
-    color:'#8a8a7a', benefits:['Omega-3 rich','Fiber powerhouse','Sustained energy'],
-    warnings:[{cond:'Low blood pressure',note:'May lower blood pressure further',type:'warn'}]
+  { id:'chia', name:'Chia Seeds', emoji:'⚪', cat:'Nuts & Seeds', serving:'2 tbsp (28g)', g:28, fdc:170554,
+    macros:{cal:136,protein:4.6,fat:8.6,carb:11.8,fiber:9.6,sugar:0,sat:0.9},
+    micros:{vitB3:2.5,folate:14,calcium:177,iron:2.2,potassium:114,magnesium:94,manganese:0.76,zinc:1.3,copper:0.26,phosphorus:241,thiamin:0.17,selenium:15},
+    compounds:{ala:4980},
+    color:'#8a8a7a', findings:[], warnings:[]
   },
-  { id:'flaxseed', name:'Flaxseed', emoji:'🟫', cat:'Nuts & Seeds', serving:'1 tbsp ground (7g)', g:7,
-    macros:{cal:37,protein:1.3,fat:3,carb:2,fiber:1.9,sugar:0.1},
-    micros:{thiamin:0.1,manganese:0.2,magnesium:27},
-    compounds:{ala:1597,lignans:42,sdi:0.6},
-    color:'#7a5c3a', benefits:['Heart health','Hormonal balance','Digestive regularity'],
-    warnings:[{cond:'Hormone-sensitive conditions',note:'Lignans have weak estrogenic activity',type:'warn'}]
+  { id:'flaxseed', name:'Flaxseed', emoji:'🟫', cat:'Nuts & Seeds', serving:'1 tbsp ground (7g)', g:7, fdc:169414,
+    macros:{cal:37,protein:1.3,fat:3,carb:2,fiber:1.9,sugar:0.1,sat:0.3},
+    micros:{potassium:57,magnesium:27,manganese:0.17,zinc:0.3,copper:0.09,phosphorus:45,thiamin:0.11},
+    compounds:{ala:1600},
+    color:'#7a5c3a', findings:[],
+    warnings:[{cond:'Pregnancy',note:'NCCIH: some studies suggest flaxseed is possibly unsafe in pregnancy, but the evidence is not conclusive.',type:'warn',refs:['nccihflax']}]
   },
-  { id:'peanut_butter', name:'Peanut Butter', emoji:'🥜', cat:'Nuts & Seeds', serving:'2 tbsp (32g)', g:32,
-    macros:{cal:190,protein:7,fat:16,carb:7,fiber:1.5,sugar:3},
-    micros:{vitE:2.9,magnesium:57,potassium:189,vitB3:4.3,vitB6:0.2},
-    compounds:{resveratrol:0.1,pCoumaricAcid:14,betaSitosterol:36,coq10:1.2},
-    color:'#c48a3f', benefits:['Satiety','Muscle building','Heart health'],
-    warnings:[{cond:'Peanut allergy',note:'Severe anaphylaxis risk — life-threatening',type:'danger'}]
+  { id:'peanut_butter', name:'Peanut Butter', emoji:'🥜', cat:'Nuts & Seeds', serving:'2 tbsp (32g)', g:32, fdc:174266,
+    macros:{cal:191,protein:7.1,fat:16.4,carb:7.1,fiber:1.6,sugar:3.4,sat:3.3},
+    micros:{vitE:2.9,vitB6:0.14,vitB3:4.2,folate:28,iron:0.56,potassium:179,magnesium:54,manganese:0.53,zinc:0.8,copper:0.14,phosphorus:107,sodium:136},
+    compounds:{oleicAcid:7940},
+    color:'#c48a3f', findings:[],
+    warnings:[{cond:'Peanut allergy',note:'Peanut is one of the nine major food allergens.',type:'danger',refs:['fda']}]
   },
 
   // PROTEIN
-  { id:'whey_protein', name:'Whey Protein', emoji:'💪', cat:'Protein', serving:'1 scoop (30g)', g:30,
-    macros:{cal:120,protein:24,fat:1.5,carb:3,fiber:0,sugar:1},
-    micros:{calcium:100,iron:0.5},
-    compounds:{lactoferrin:100,immunoglobulins:200,bcaa:5500,leucine:2500},
-    color:'#f5e6d0', benefits:['Muscle protein synthesis','Immune support','Fast absorption'],
-    warnings:[{cond:'Lactose intolerance',note:'Contains lactose — may cause bloating and GI distress',type:'warn'},
-              {cond:'Kidney disease',note:'High protein load — may strain kidneys',type:'warn'}]
+  { id:'whey_protein', name:'Whey Protein', emoji:'💪', cat:'Protein', serving:'1 scoop (30g)', g:30, fdc:173180,
+    macros:{cal:106,protein:23.4,fat:0.5,carb:1.9,fiber:0.9,sugar:0,sat:0.2},
+    micros:{vitB6:0.18,vitB12:0.73,calcium:141,potassium:150,magnesium:58,zinc:1.9,phosphorus:396,sodium:47,thiamin:0.18,riboflavin:0.61,selenium:8},
+    compounds:{},
+    color:'#f5e6d0',
+    findings:[{t:'Protein supplements added to muscle and strength gains from resistance training across 49 trials', ev:'good', refs:['morton2018']}],
+    warnings:[{cond:'Milk allergy',note:'Whey is a milk protein. Milk is one of the nine major food allergens.',type:'danger',refs:['fda']}]
   },
-  { id:'collagen', name:'Collagen Peptides', emoji:'✨', cat:'Protein', serving:'1 scoop (10g)', g:10,
-    macros:{cal:35,protein:9,fat:0,carb:0,fiber:0,sugar:0},
-    micros:{},
-    compounds:{hydroxyproline:1200,glycine:2200,proline:1300},
-    color:'#fff5eb', benefits:['Skin elasticity','Joint support','Gut lining repair'],
-    warnings:[]
+  { id:'collagen', name:'Collagen Peptides', emoji:'✨', cat:'Protein', serving:'1 scoop (10g)', g:10, fdc:169599,   // USDA gelatin powder as a stand-in
+    macros:{cal:34,protein:8.6,fat:0,carb:0,fiber:0,sugar:0,sat:0},
+    micros:{sodium:20},
+    compounds:{glycine:1900,proline:1230},
+    color:'#fff5eb',
+    findings:[{t:'Skin: company-funded trials found gains, independent trials found none', ev:'weak', refs:['myung2025','demiranda2021']}],
+    warnings:[{cond:'Fish allergy',note:'Marine collagen is made from fish, a major food allergen. Check the source on the label.',type:'warn',refs:['fda']}]
   },
 
   // LIQUIDS
-  { id:'espresso', name:'Espresso Shot', emoji:'☕', cat:'Liquids', serving:'1 shot (30ml)', g:30,
-    macros:{cal:2,protein:0.1,fat:0.1,carb:0.3,fiber:0,sugar:0},
-    micros:{magnesium:6,potassium:34,vitB3:0.2},
-    compounds:{caffeine:63,chlorogenicAcid:45,trigonelline:12,kahweol:2},
-    color:'#3c1e0a', benefits:['Mental alertness','Fat oxidation','Liver protection'],
-    warnings:[{cond:'Anxiety disorders',note:'High caffeine may trigger or worsen anxiety/panic',type:'warn'},
-              {cond:'GERD / Acid reflux',note:'Increases stomach acid production',type:'warn'},
-              {cond:'Hypertension',note:'Caffeine can temporarily raise blood pressure',type:'warn'}]
+  { id:'espresso', name:'Espresso Shot', emoji:'☕', cat:'Liquids', serving:'1 shot (30ml)', g:30, fdc:171891,
+    macros:{cal:3,protein:0,fat:0.1,carb:0.5,fiber:0,sugar:0,sat:0},
+    micros:{vitB3:1.6,potassium:34,magnesium:24,riboflavin:0.05},
+    compounds:{caffeine:64},
+    color:'#3c1e0a',
+    findings:[{t:'Caffeine improved alertness in trials at 50 mg and more', ev:'good', refs:['owen2008','camfield2014']},
+              {t:'Coffee drinkers had lower risk of several conditions in cohort studies', ev:'link', refs:['poole2017']}],
+    warnings:[]
   },
-  { id:'green_tea', name:'Green Tea', emoji:'🍵', cat:'Liquids', serving:'1 cup (240ml)', g:240,
-    macros:{cal:2,protein:0.5,fat:0,carb:0.3,fiber:0,sugar:0},
-    micros:{manganese:0.4,potassium:20},
-    compounds:{egcg:70,lTheanine:8,caffeine:28,catechins:120},
-    color:'#b8d4a0', benefits:['Calm focus','Metabolism boost','Cancer-protective'],
-    warnings:[{cond:'Iron deficiency',note:'Tannins inhibit non-heme iron absorption',type:'warn'}]
+  { id:'green_tea', name:'Green Tea', emoji:'🍵', cat:'Liquids', serving:'1 cup (240ml)', g:240, fdc:171917,
+    macros:{cal:2,protein:0.5,fat:0,carb:0,fiber:0,sugar:0,sat:0},
+    micros:{manganese:0.44,riboflavin:0.14},
+    compounds:{caffeine:29,lTheanine:9.5,egcg:48,catechins:103},   // catechins from USDA's flavoured brewed green tea entry (estimate)
+    color:'#b8d4a0', findings:[], warnings:[]
   },
-  { id:'coconut_water', name:'Coconut Water', emoji:'🥥', cat:'Liquids', serving:'1 cup (240ml)', g:240,
-    macros:{cal:46,protein:1.7,fat:0.5,carb:9,fiber:2.6,sugar:6},
-    micros:{potassium:600,sodium:252,magnesium:60,calcium:58,phosphorus:48},
-    compounds:{cytokinins:0.04,auxins:0.01},
-    color:'#f0f0e8', benefits:['Natural electrolytes','Hydration','Blood pressure support'],
-    warnings:[{cond:'Kidney disease',note:'Extremely high potassium — dangerous with impaired kidneys',type:'danger'},
-              {cond:'Pre-surgery',note:'May affect blood pressure control during surgery',type:'warn'}]
+  { id:'coconut_water', name:'Coconut Water', emoji:'🥥', cat:'Liquids', serving:'1 cup (240ml)', g:240, fdc:170174,
+    macros:{cal:46,protein:1.7,fat:0.5,carb:8.9,fiber:2.6,sugar:6.3,sat:0.4},
+    micros:{vitC:5.8,vitB6:0.08,calcium:58,iron:0.7,potassium:600,magnesium:60,manganese:0.34,copper:0.1,phosphorus:48,sodium:252,thiamin:0.07,riboflavin:0.14},
+    compounds:{},
+    color:'#f0f0e8', findings:[], warnings:[]
   },
 ];
 
-// ====================== COMPOUND INTERACTIONS ======================
+// FDA daily values for adults (21 CFR 101.9). FDA calls 20% of a daily value or more per serving "high".
+const DV = {
+  vitC:90, vitK:120, vitE:15, vitA:900, vitD:20, vitB6:1.7, vitB12:2.4, vitB3:16,
+  folate:400, calcium:1300, iron:18, potassium:4700, magnesium:420, manganese:2.3,
+  zinc:11, copper:0.9, phosphorus:1250, sodium:2300, thiamin:1.2, riboflavin:1.3, selenium:55,
+  sat:20, fiber:28, protein:50,
+};
+// Cut-offs used by the checks below. `own` marks the app's own rules of thumb; the rest are guideline numbers.
+const LIMITS = {
+  sodium: 460,          // FDA "high": 20% of the 2,300 mg daily value
+  sat: 4,               // FDA "high": 20% of the 20 g daily value
+  vitK: 24,             // FDA "high": 20% of the 120 µg daily value
+  phosphorus: 250,      // FDA "high": 20% of the 1,250 mg daily value
+  potassiumGood: 470,   // 10% of the 4,700 mg daily value
+  potassiumKidney: 200, // National Kidney Foundation: 200 mg or more a serving is a high-potassium food
+  sugar: 25,            // WHO: 5% of energy, about 25 g of free sugars a day
+  caffeineDose: 200,    // EFSA: single dose of no concern for healthy adults; daily level in pregnancy; dose used in blood-pressure trials
+  caffeineSleep: 100,   // EFSA: may affect sleep in some adults
+  coumarin: 3,          // own: half of EFSA's tolerable daily intake for a 60 kg adult (0.1 mg/kg)
+  protein: 25,          // own
+  iron: 1, vitC: 25, calcium: 300, fat: 5,   // own, for the absorption pairings
+};
+
+// ====================== PAIRINGS (what studies found when two things are eaten together) ======================
+const amt = (o, k) => o[k] || 0;
 const INTERACTIONS = [
-  {compounds:['curcumin','piperine'], type:'good', title:'Curcumin + Piperine Synergy',
-   msg:'Piperine increases curcumin bioavailability by up to 2000%. Excellent pairing!'},
-  {compounds:['caffeine','lTheanine'], type:'good', title:'Caffeine + L-Theanine Synergy',
-   msg:'L-Theanine smooths caffeine jitters, promoting calm focus and sustained attention.'},
-  {compounds:['vitC','iron'], type:'good', title:'Vitamin C + Iron Synergy',
-   msg:'Vitamin C dramatically enhances non-heme iron absorption. Great combination!'},
-  {compounds:['oleicAcid','betaCarotene'], type:'good', title:'Fat + Beta-Carotene Synergy',
-   msg:'Healthy fats greatly improve absorption of fat-soluble beta-carotene.'},
-  {compounds:['oleicAcid','lutein'], type:'good', title:'Fat + Lutein Synergy',
-   msg:'Dietary fats enhance absorption of lutein for eye health.'},
-  {compounds:['calcium','iron'], type:'warn', title:'Calcium vs Iron Competition',
-   msg:'Calcium and iron compete for absorption. Consider separating their intake for maximum benefit.'},
-  {compounds:['egcg','iron'], type:'warn', title:'EGCG Inhibits Iron Absorption',
-   msg:'Green tea catechins (EGCG) can significantly reduce non-heme iron absorption by 60-90%.'},
-  {compounds:['caffeine','caffeine'], type:'warn', title:'High Caffeine Load',
-   msg:'Multiple caffeine sources detected. Total may exceed 200mg — monitor intake.',
-   check:(items) => {
-     let total = 0;
-     items.forEach(i => { if(i.compounds.caffeine) total += i.compounds.caffeine * i.qty; });
-     return total > 150;
-   }},
-  {compounds:['coumarin','coumarin'], type:'warn', title:'Coumarin Accumulation',
-   msg:'Multiple coumarin sources. Daily limit is ~5mg for a 70kg person. Excess is hepatotoxic.'},
+  {type:'good', ev:'weak', title:'Turmeric + black pepper', refs:['shoba1998'],
+   check:t => amt(t.compounds,'curcumin') > 0 && amt(t.compounds,'piperine') > 0,
+   msg:() => 'In one 1998 study, 20 mg of piperine with 2 g of curcumin raised blood curcumin about 20-fold. No health outcome was measured.'},
+  {type:'good', ev:'some', title:'Caffeine + L-theanine', refs:['camfield2014','keenan2011'],
+   check:t => amt(t.compounds,'caffeine') > 0 && amt(t.compounds,'lTheanine') > 0,
+   msg:t => `Trials of about 50 mg caffeine with 100 mg theanine found better attention for an hour or two. This drink has about ${Math.round(t.compounds.lTheanine)} mg of theanine.`},
+  {type:'good', ev:'some', title:'Vitamin C + iron', refs:['hallberg1989'],
+   check:t => amt(t.micros,'vitC') >= LIMITS.vitC && amt(t.micros,'iron') >= LIMITS.iron,
+   msg:() => 'Vitamin C eaten with plant iron countered absorption blockers in isotope studies.'},
+  {type:'good', ev:'some', title:'Fat + carotenoids', refs:['unlu2005'],
+   check:t => t.macros.fat >= LIMITS.fat && (amt(t.compounds,'betaCarotene') >= 0.3 || amt(t.compounds,'lutein') >= 0.1),
+   msg:() => 'Adding avocado to salad or salsa raised carotenoid absorption several-fold in 11 volunteers.'},
+  {type:'warn', title:'Tea or coffee + iron', refs:['hurrell1999'],
+   check:(t, ids) => ids.some(id => ['green_tea','matcha','espresso'].includes(id)) && amt(t.micros,'iron') >= LIMITS.iron,
+   msg:() => 'Polyphenol-rich drinks such as tea and coffee cut iron absorption from a test meal by 50–90% in one study.'},
+  {type:'warn', title:'Calcium + iron', refs:['hallberg1991','lonnerdal2010'],
+   check:t => amt(t.micros,'calcium') >= LIMITS.calcium && amt(t.micros,'iron') >= LIMITS.iron,
+   msg:() => '300 mg or more of calcium halved iron absorption from a single meal. Long-term studies found no change in iron status.'},
+  {type:'warn', title:'Caffeine load', refs:['efsacaffeine'],
+   check:t => amt(t.compounds,'caffeine') > LIMITS.caffeineDose,
+   msg:t => `About ${Math.round(t.compounds.caffeine)} mg. EFSA rates single doses up to 200 mg, and 400 mg a day, as no safety concern for healthy adults.`},
+  {type:'warn', title:'Coumarin (cassia cinnamon)', refs:['efsa2008','bfr'],
+   check:t => amt(t.compounds,'coumarin') >= LIMITS.coumarin,
+   msg:t => `About ${t.compounds.coumarin.toFixed(1)} mg if the cinnamon is cassia; Ceylon has very little. EFSA's tolerable daily intake is 0.1 mg per kg of body weight, 6 mg at 60 kg.`},
 ];
 
-// ====================== DISEASE FLAGS ======================
+// ====================== CONDITION NOTES ======================
+// check() returns cautions and positives() returns supportive facts; each is {msg, refs}. One card per condition.
 const DISEASE_CHECKS = [
-  {condition:'High Blood Pressure (Hypertension)',
-   check:(totals) => {
-     const flags = [];
-     if(totals.micros.sodium > 400) flags.push('High sodium content ('+Math.round(totals.micros.sodium)+'mg)');
-     if(totals.compounds.caffeine > 100) flags.push('Caffeine may raise blood pressure temporarily');
-     return flags;
+  {condition:'Blood pressure',
+   check:t => {
+     const f = [], na = amt(t.micros,'sodium'), caf = amt(t.compounds,'caffeine');
+     if (na >= LIMITS.sodium) f.push({msg:`${Math.round(na)} mg sodium, 20% or more of the 2,300 mg daily value. WHO advises under 2,000 mg a day.`, refs:['fdadv','whosodium']});
+     if (caf >= LIMITS.caffeineDose) f.push({msg:`${Math.round(caf)} mg caffeine. In people with hypertension, 200–300 mg raised blood pressure by about 8/6 mmHg for three hours.`, refs:['mesas2011']});
+     return f;
    },
-   positives:(totals) => {
-     const p = [];
-     if(totals.micros.potassium > 300) p.push('Good potassium content helps regulate blood pressure');
-     if(totals.compounds.anthocyanins > 50) p.push('Anthocyanins linked to lower blood pressure');
-     return p;
-   }},
-  {condition:'High Cholesterol',
-   check:(totals) => {
-     const flags = [];
-     if(totals.macros.fat > 25 && totals.compounds.lauricAcid > 2000) flags.push('High saturated fat from coconut — may raise LDL');
-     return flags;
+   positives:t => amt(t.micros,'potassium') >= LIMITS.potassiumGood
+     ? [{msg:`${Math.round(t.micros.potassium)} mg potassium. WHO suggests at least 3,510 mg a day for adults.`, refs:['whodiet']}] : []},
+  {condition:'Cholesterol',
+   check:t => t.macros.sat >= LIMITS.sat
+     ? [{msg:`${t.macros.sat.toFixed(1)} g saturated fat, 20% or more of the daily value. The AHA advises about 13 g a day at most.${amt(t.compounds,'lauricAcid') > 2000 ? ' Coconut oil raised LDL cholesterol in trials.' : ''}`,
+         refs: amt(t.compounds,'lauricAcid') > 2000 ? ['fdadv','ahasat','neelakantan2020'] : ['fdadv','ahasat']}] : [],
+   positives:() => []},
+  {condition:'Blood sugar',
+   check:t => t.macros.sugar >= LIMITS.sugar
+     ? [{msg:`${Math.round(t.macros.sugar)} g sugars from all ingredients. WHO advises under 50 g of free sugars a day and suggests 25 g.`, refs:['whodiet','who2015']}] : [],
+   positives:() => []},
+  {condition:'Kidney disease',
+   check:t => {
+     const parts = [], k = amt(t.micros,'potassium'), p = amt(t.micros,'phosphorus');
+     if (k >= LIMITS.potassiumKidney) parts.push(`${Math.round(k)} mg potassium`);
+     if (t.macros.protein >= LIMITS.protein) parts.push(`${Math.round(t.macros.protein)} g protein`);
+     if (p >= LIMITS.phosphorus) parts.push(`${Math.round(p)} mg phosphorus`);
+     return parts.length ? [{msg:`${parts.join(' · ')}. Kidney diets adapt these person by person${k >= LIMITS.potassiumKidney ? '; 200 mg of potassium a serving counts as high' : ''}.`, refs: k >= LIMITS.potassiumKidney ? ['kdigo2024','nkf'] : ['kdigo2024']}] : [];
    },
-   positives:(totals) => {
-     const p = [];
-     if(totals.compounds.betaGlucan > 500) p.push('Beta-glucan from oats actively lowers LDL cholesterol');
-     if(totals.compounds.betaSitosterol > 20) p.push('Plant sterols help block cholesterol absorption');
-     if(totals.macros.fiber > 5) p.push('Good fiber content supports cholesterol management');
-     return p;
-   }},
-  {condition:'Type 2 Diabetes',
-   check:(totals) => {
-     const flags = [];
-     if(totals.macros.sugar > 30) flags.push('High total sugar ('+Math.round(totals.macros.sugar)+'g) — monitor blood glucose');
-     if(totals.macros.sugar > 20 && totals.macros.fiber < 3) flags.push('High sugar with low fiber = rapid glucose spike');
-     return flags;
-   },
-   positives:(totals) => {
-     const p = [];
-     if(totals.compounds.cinnamaldehyde > 5) p.push('Cinnamon compounds may improve insulin sensitivity');
-     if(totals.macros.fiber > 8) p.push('High fiber slows glucose absorption');
-     if(totals.compounds.anthocyanins > 50) p.push('Anthocyanins may improve insulin signaling');
-     return p;
-   }},
-  {condition:'Kidney Disease',
-   check:(totals) => {
-     const flags = [];
-     if(totals.micros.potassium > 600) flags.push('Very high potassium ('+Math.round(totals.micros.potassium)+'mg) — dangerous with impaired kidneys');
-     if(totals.macros.protein > 25) flags.push('High protein load may strain kidneys');
-     if(totals.micros.phosphorus > 300) flags.push('High phosphorus — restrict with kidney disease');
-     return flags;
-   },
-   positives:() => []
-  },
+   positives:() => []},
+  {condition:'Warfarin',
+   check:t => amt(t.micros,'vitK') >= LIMITS.vitK
+     ? [{msg:`${Math.round(t.micros.vitK)} µg vitamin K, 20% or more of the daily value. The advice with warfarin is to keep vitamin K steady from week to week.`, refs:['medlinewarfarin','fdadv']}] : [],
+   positives:() => []},
+  {condition:'Pregnancy',
+   check:t => amt(t.compounds,'caffeine') >= LIMITS.caffeineDose
+     ? [{msg:`${Math.round(t.compounds.caffeine)} mg caffeine. EFSA rates up to 200 mg a day as no concern in pregnancy; WHO advises cutting down above 300 mg.`, refs:['efsacaffeine','whoelena']}] : [],
+   positives:() => []},
+  {condition:'Sleep',
+   check:t => amt(t.compounds,'caffeine') >= LIMITS.caffeineSleep
+     ? [{msg:`${Math.round(t.compounds.caffeine)} mg caffeine. Single doses of 100 mg may affect sleep in some adults, especially near bedtime.`, refs:['efsacaffeine']}] : [],
+   positives:() => []},
+];
+
+// ====================== KNOWLEDGE ======================
+// REFS is the bibliography (Vancouver style; every DOI checked against Crossref and the abstract or page read).
+// KNOW is one card per fact, citing REFS by id. Cards in the Health tab cite the same list.
+const REFS = [
+  { id:'usda', cite:'U.S. Department of Agriculture, Agricultural Research Service. FoodData Central: SR Legacy (2018) and Foundation Foods (April 2025).', url:'https://fdc.nal.usda.gov/' },
+  { id:'mext', cite:'Ministry of Education, Culture, Sports, Science and Technology, Japan. Standard Tables of Food Composition in Japan: matcha (item 16035).', url:'https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=16_16035_7' },
+  { id:'fdadv', cite:'U.S. Food and Drug Administration. Daily Value on the Nutrition and Supplement Facts Labels.', url:'https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels' },
+  { id:'usdaflav', cite:'Haytowitz DB, Wu X, Bhagwat S. USDA Database for the Flavonoid Content of Selected Foods, Release 3.3. Beltsville: U.S. Department of Agriculture; 2018.', url:'https://www.ars.usda.gov/ARSUserFiles/80400525/Data/Flav/Flav3.3.pdf' },
+  { id:'who2015', cite:'World Health Organization. Guideline: sugars intake for adults and children. Geneva: WHO; 2015.', url:'https://www.who.int/publications/i/item/9789241549028' },
+  { id:'whodiet', cite:'World Health Organization. Healthy diet: fact sheet.', url:'https://www.who.int/news-room/fact-sheets/detail/healthy-diet' },
+  { id:'whosodium', cite:'World Health Organization. Sodium reduction: fact sheet.', url:'https://www.who.int/news-room/fact-sheets/detail/sodium-reduction' },
+  { id:'ahasodium', cite:'American Heart Association. How much sodium should I eat per day?', url:'https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium/how-much-sodium-should-i-eat-per-day' },
+  { id:'ahasat', cite:'American Heart Association. Saturated fats.', url:'https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/saturated-fats' },
+  { id:'efsacaffeine', cite:'European Food Safety Authority. Caffeine: topic page.', url:'https://www.efsa.europa.eu/en/topics/topic/caffeine' },
+  { id:'efsa2015', cite:'EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on the safety of caffeine. EFSA J. 2015;13(5):4102. doi:10.2903/j.efsa.2015.4102', url:'https://doi.org/10.2903/j.efsa.2015.4102' },
+  { id:'whoelena', cite:'World Health Organization. Restricting caffeine intake during pregnancy. e-Library of Evidence for Nutrition Actions.', url:'https://www.who.int/tools/elena/interventions/caffeine-pregnancy' },
+  { id:'mesas2011', cite:'Mesas AE, Leon-Muñoz LM, Rodriguez-Artalejo F, Lopez-Garcia E. The effect of coffee on blood pressure and cardiovascular disease in hypertensive individuals: a systematic review and meta-analysis. Am J Clin Nutr. 2011;94(4):1113-26. doi:10.3945/ajcn.111.016667', url:'https://doi.org/10.3945/ajcn.111.016667' },
+  { id:'neelakantan2020', cite:'Neelakantan N, Seah JYH, van Dam RM. The effect of coconut oil consumption on cardiovascular risk factors: a systematic review and meta-analysis of clinical trials. Circulation. 2020;141(10):803-14. doi:10.1161/CIRCULATIONAHA.119.043052', url:'https://doi.org/10.1161/CIRCULATIONAHA.119.043052' },
+  { id:'kdigo2024', cite:'Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. Kidney Int. 2024;105(4):S117-314. doi:10.1016/j.kint.2023.10.018', url:'https://doi.org/10.1016/j.kint.2023.10.018' },
+  { id:'nkf', cite:'National Kidney Foundation. Potassium in your CKD diet.', url:'https://www.kidney.org/kidney-topics/potassium-your-ckd-diet' },
+  { id:'medlinewarfarin', cite:'MedlinePlus. Warfarin: drug information. Bethesda: U.S. National Library of Medicine.', url:'https://medlineplus.gov/druginfo/meds/a682277.html' },
+  { id:'efsa2008', cite:'European Food Safety Authority. Coumarin in flavourings and other food ingredients with flavouring properties: scientific opinion of the Panel on Food Additives, Flavourings, Processing Aids and Materials in Contact with Food (AFC). EFSA J. 2008;6(10):793. doi:10.2903/j.efsa.2008.793', url:'https://doi.org/10.2903/j.efsa.2008.793' },
+  { id:'bfr', cite:'German Federal Institute for Risk Assessment (BfR). FAQ on coumarin in cinnamon and other foods.', url:'https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faq-on-coumarin-in-cinnamon-and-other-foods/' },
+  { id:'cdc', cite:'U.S. Centers for Disease Control and Prevention. Botulism prevention.', url:'https://www.cdc.gov/botulism/prevention/index.html' },
+  { id:'fda', cite:'U.S. Food and Drug Administration. Food allergies.', url:'https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies' },
+  { id:'koerner2011', cite:'Koerner TB, Cléroux C, Poirier C, Cantin I, Alimkulov A, Elamparo H. Gluten contamination in the Canadian commercial oat supply. Food Addit Contam Part A. 2011;28(6):705-10. doi:10.1080/19440049.2011.579626', url:'https://doi.org/10.1080/19440049.2011.579626' },
+  { id:'niddk', cite:'National Institute of Diabetes and Digestive and Kidney Diseases. Eating, diet, & nutrition for lactose intolerance.', url:'https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition' },
+  { id:'medlinealgae', cite:'MedlinePlus. Blue-green algae. Bethesda: U.S. National Library of Medicine.', url:'https://medlineplus.gov/druginfo/natural/923.html' },
+  { id:'efsa2018', cite:'EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS), Younes M, Aggett P, Aguilar F, Crebelli R, Dusemund B, et al. Scientific opinion on the safety of green tea catechins. EFSA J. 2018;16(4):e05239. doi:10.2903/j.efsa.2018.5239', url:'https://doi.org/10.2903/j.efsa.2018.5239' },
+  { id:'rasyid1999', cite:'Rasyid A, Lelo A. The effect of curcumin and placebo on human gall-bladder function: an ultrasound study. Aliment Pharmacol Ther. 1999;13(2):245-9. doi:10.1046/j.1365-2036.1999.00464.x', url:'https://doi.org/10.1046/j.1365-2036.1999.00464.x' },
+  { id:'nccihturmeric', cite:'National Center for Complementary and Integrative Health. Turmeric: usefulness and safety.', url:'https://www.nccih.nih.gov/health/turmeric' },
+  { id:'nccihginger', cite:'National Center for Complementary and Integrative Health. Ginger: usefulness and safety.', url:'https://www.nccih.nih.gov/health/ginger' },
+  { id:'nccihgreentea', cite:'National Center for Complementary and Integrative Health. Green tea: usefulness and safety.', url:'https://www.nccih.nih.gov/health/green-tea' },
+  { id:'nccihflax', cite:'National Center for Complementary and Integrative Health. Flaxseed and flaxseed oil: usefulness and safety.', url:'https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil' },
+  { id:'shoba1998', cite:'Shoba G, Joy D, Joseph T, Majeed M, Rajendran R, Srinivas P. Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers. Planta Med. 1998;64(4):353-6. doi:10.1055/s-2006-957450', url:'https://doi.org/10.1055/s-2006-957450' },
+  { id:'tayyem2006', cite:'Tayyem RF, Heath DD, Al-Delaimy WK, Rock CL. Curcumin content of turmeric and curry powders. Nutr Cancer. 2006;55(2):126-31. doi:10.1207/s15327914nc5502_2', url:'https://doi.org/10.1207/s15327914nc5502_2' },
+  { id:'lee2021', cite:'Lee JG, Kim AY, Kim DW, Kim YJ. Determination and risk characterisation of bio-active piperine in black pepper and selected food containing black pepper consumed in Korea. Food Sci Biotechnol. 2021;30(2):209-15. doi:10.1007/s10068-020-00860-1', url:'https://doi.org/10.1007/s10068-020-00860-1' },
+  { id:'kochman2021', cite:'Kochman J, Jakubczyk K, Antoniewicz J, Mruk H, Janda K. Health benefits and chemical composition of matcha green tea: a review. Molecules. 2020;26(1):85. doi:10.3390/molecules26010085', url:'https://doi.org/10.3390/molecules26010085' },
+  { id:'unno2018', cite:'Unno K, Furushima D, Hamamoto S, Iguchi K, Yamada H, Morita A, et al. Stress-reducing function of matcha green tea in animal experiments and clinical trials. Nutrients. 2018;10(10):1468. doi:10.3390/nu10101468', url:'https://doi.org/10.3390/nu10101468' },
+  { id:'keenan2011', cite:'Keenan EK, Finnie MDA, Jones PS, Rogers PJ, Priestley CM. How much theanine in a cup of tea? Effects of tea type and method of preparation. Food Chem. 2011;125(2):588-94. doi:10.1016/j.foodchem.2010.08.071', url:'https://doi.org/10.1016/j.foodchem.2010.08.071' },
+  { id:'crozier2012', cite:'Crozier TWM, Stalmach A, Lean MEJ, Crozier A. Espresso coffees, caffeine and chlorogenic acid intake: potential health implications. Food Funct. 2012;3(1):30-3. doi:10.1039/c1fo10240k', url:'https://doi.org/10.1039/c1fo10240k' },
+  { id:'watanabe1999', cite:'Watanabe F, Katsura H, Takenaka S, Fujita T, Abe K, Tamura Y, et al. Pseudovitamin B12 is the predominant cobamide of an algal health food, spirulina tablets. J Agric Food Chem. 1999;47(11):4736-41. doi:10.1021/jf990541b', url:'https://doi.org/10.1021/jf990541b' },
+  { id:'owen2008', cite:'Owen GN, Parnell H, De Bruin EA, Rycroft JA. The combined effects of L-theanine and caffeine on cognitive performance and mood. Nutr Neurosci. 2008;11(4):193-8. doi:10.1179/147683008X301513', url:'https://doi.org/10.1179/147683008X301513' },
+  { id:'camfield2014', cite:'Camfield DA, Stough C, Farrimond J, Scholey AB. Acute effects of tea constituents L-theanine, caffeine, and epigallocatechin gallate on cognitive function and mood: a systematic review and meta-analysis. Nutr Rev. 2014;72(8):507-22. doi:10.1111/nure.12120', url:'https://doi.org/10.1111/nure.12120' },
+  { id:'hallberg1989', cite:'Hallberg L, Brune M, Rossander L. Iron absorption in man: ascorbic acid and dose-dependent inhibition by phytate. Am J Clin Nutr. 1989;49(1):140-4. doi:10.1093/ajcn/49.1.140', url:'https://doi.org/10.1093/ajcn/49.1.140' },
+  { id:'hurrell1999', cite:'Hurrell RF, Reddy M, Cook JD. Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages. Br J Nutr. 1999;81(4):289-95. doi:10.1017/S0007114599000537', url:'https://doi.org/10.1017/S0007114599000537' },
+  { id:'hallberg1991', cite:'Hallberg L, Brune M, Erlandsson M, Sandberg AS, Rossander-Hultén L. Calcium: effect of different amounts on nonheme- and heme-iron absorption in humans. Am J Clin Nutr. 1991;53(1):112-9. doi:10.1093/ajcn/53.1.112', url:'https://doi.org/10.1093/ajcn/53.1.112' },
+  { id:'lonnerdal2010', cite:'Lönnerdal B. Calcium and iron absorption: mechanisms and public health relevance. Int J Vitam Nutr Res. 2010;80(4-5):293-9. doi:10.1024/0300-9831/a000036', url:'https://doi.org/10.1024/0300-9831/a000036' },
+  { id:'unlu2005', cite:'Unlu NZ, Bohn T, Clinton SK, Schwartz SJ. Carotenoid absorption from salad and salsa by humans is enhanced by the addition of avocado or avocado oil. J Nutr. 2005;135(3):431-6. doi:10.1093/jn/135.3.431', url:'https://doi.org/10.1093/jn/135.3.431' },
+  { id:'viljoen2014', cite:'Viljoen E, Visser J, Koen N, Musekiwa A. A systematic review and meta-analysis of the effect and safety of ginger in the treatment of pregnancy-associated nausea and vomiting. Nutr J. 2014;13:20. doi:10.1186/1475-2891-13-20', url:'https://doi.org/10.1186/1475-2891-13-20' },
+  { id:'leach2012', cite:'Leach MJ, Kumar S. Cinnamon for diabetes mellitus. Cochrane Database Syst Rev. 2012:CD007170. doi:10.1002/14651858.CD007170.pub2', url:'https://doi.org/10.1002/14651858.CD007170.pub2' },
+  { id:'filippini2020', cite:'Filippini T, Malavolti M, Borrelli F, Izzo AA, Fairweather-Tait SJ, Horneber M, et al. Green tea (Camellia sinensis) for the prevention of cancer. Cochrane Database Syst Rev. 2020;(3):CD005004. doi:10.1002/14651858.CD005004.pub3', url:'https://doi.org/10.1002/14651858.CD005004.pub3' },
+  { id:'jurgens2012', cite:'Jurgens TM, Whelan AM, Killian L, Doucette S, Kirk S, Foy E. Green tea for weight loss and weight maintenance in overweight or obese adults. Cochrane Database Syst Rev. 2012;(12):CD008650. doi:10.1002/14651858.CD008650.pub2', url:'https://doi.org/10.1002/14651858.CD008650.pub2' },
+  { id:'oduwole2018', cite:'Oduwole O, Udoh EE, Oyo-Ita A, Meremikwu MM. Honey for acute cough in children. Cochrane Database Syst Rev. 2018;(4):CD007094. doi:10.1002/14651858.CD007094.pub5', url:'https://doi.org/10.1002/14651858.CD007094.pub5' },
+  { id:'demiranda2021', cite:'de Miranda RB, Weimer P, Rossi RC. Effects of hydrolyzed collagen supplementation on skin aging: a systematic review and meta-analysis. Int J Dermatol. 2021;60(12):1449-61. doi:10.1111/ijd.15518', url:'https://doi.org/10.1111/ijd.15518' },
+  { id:'myung2025', cite:'Myung SK, Park Y. Effects of collagen supplements on skin aging: a systematic review and meta-analysis of randomized controlled trials. Am J Med. 2025;138(9):1264-77. doi:10.1016/j.amjmed.2025.04.034', url:'https://doi.org/10.1016/j.amjmed.2025.04.034' },
+  { id:'morton2018', cite:'Morton RW, Murphy KT, McKellar SR, Schoenfeld BJ, Henselmans M, Helms E, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2018;52(6):376-84. doi:10.1136/bjsports-2017-097608', url:'https://doi.org/10.1136/bjsports-2017-097608' },
+  { id:'poole2017', cite:'Poole R, Kennedy OJ, Roderick P, Fallowfield JA, Hayes PC, Parkes J. Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes. BMJ. 2017;359:j5024. doi:10.1136/bmj.j5024', url:'https://doi.org/10.1136/bmj.j5024' },
+  { id:'efsa2010', cite:'EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on the substantiation of a health claim related to oat beta glucan and lowering blood cholesterol and reduced risk of (coronary) heart disease. EFSA J. 2010;8(12):1885. doi:10.2903/j.efsa.2010.1885', url:'https://doi.org/10.2903/j.efsa.2010.1885' },
+  { id:'cfr10181', cite:'U.S. Code of Federal Regulations. 21 CFR 101.81. Health claims: soluble fiber from certain foods and risk of coronary heart disease. Cornell Legal Information Institute.', url:'https://www.law.cornell.edu/cfr/text/21/101.81' },
+  { id:'chandrashekar2006', cite:'Chandrashekar J, Hoon MA, Ryba NJP, Zuker CS. The receptors and cells for mammalian taste. Nature. 2006;444(7117):288-94. doi:10.1038/nature05401', url:'https://doi.org/10.1038/nature05401' },
+  { id:'keast2003', cite:'Keast RS, Breslin PA. An overview of binary taste–taste interactions. Food Qual Prefer. 2003;14(2):111-24. doi:10.1016/S0950-3293(02)00110-6', url:'https://doi.org/10.1016/S0950-3293(02)00110-6' },
+  { id:'green2010', cite:'Green BG, Lim J, Osterhoff F, Blacher K, Nachtigal D. Taste mixture interactions: suppression, additivity, and the predominance of sweetness. Physiol Behav. 2010;101(5):731-7. doi:10.1016/j.physbeh.2010.08.013', url:'https://doi.org/10.1016/j.physbeh.2010.08.013' },
+  { id:'breslin1997', cite:'Breslin PAS, Beauchamp GK. Salt enhances flavour by suppressing bitterness. Nature. 1997;387(6633):563. doi:10.1038/42388', url:'https://doi.org/10.1038/42388' },
+  { id:'lesschaeve2005', cite:'Lesschaeve I, Noble AC. Polyphenols: factors influencing their sensory properties and their effects on food and beverage preferences. Am J Clin Nutr. 2005;81(1):330S-5S. doi:10.1093/ajcn/81.1.330S', url:'https://doi.org/10.1093/ajcn/81.1.330S' },
+  { id:'nasrawi1990', cite:'Nasrawi CW, Pangborn RM. Temporal effectiveness of mouth-rinsing on capsaicin mouth-burn. Physiol Behav. 1990;47(4):617-23. doi:10.1016/0031-9384(90)90067-E', url:'https://doi.org/10.1016/0031-9384(90)90067-E' },
+];
+const KNOW = [
+  { topic:'Nutrition', title:'Where the numbers come from', value:'USDA', text:'Macros and micronutrients are the USDA FoodData Central values for the serving shown. Matcha has no generic USDA entry, so it uses Japan’s food composition tables.', refs:['usda','mext'], fix:'Values corrected' },
+  { topic:'Nutrition', title:'Daily values', value:'FDA', text:'The % bars now use the FDA daily values, such as 1,300 mg calcium and 4,700 mg potassium. The old bars used smaller targets, which made a drink look richer than it is.', refs:['fdadv'], fix:'Corrected' },
+  { topic:'Nutrition', title:'High and low', value:'20% · 5%', text:'FDA counts 20% of a daily value or more per serving as high and 5% or less as low. The Health tab uses the 20% line for sodium, saturated fat, vitamin K and phosphorus.', refs:['fdadv'] },
+  { topic:'Nutrition', title:'Sugar', value:'25–50 g', text:'WHO advises keeping free sugars under 10% of energy, about 50 g a day, and says 5% may bring more benefit. The app counts all sugars, whole fruit included, and flags 25 g in one drink.', refs:['whodiet','who2015'], fix:'Threshold corrected' },
+  { topic:'Nutrition', title:'Espresso minerals', value:'24 mg', text:'USDA gives a 30 ml espresso 24 mg of magnesium and 1.6 mg of niacin. The app had 6 mg and 0.2 mg.', refs:['usda'], fix:'Corrected' },
+  { topic:'Nutrition', title:'Coconut milk', value:'21 g', text:'Now the USDA canned entry: 223 kcal and 21 g of saturated fat per half cup (113 g). Fibre and sugar come from the raw-milk entry, because the canned one lists neither.', refs:['usda'], fix:'Corrected' },
+  { topic:'Nutrition', title:'Sodium', value:'', text:'Sodium was listed for coconut water only. Almond drink (173 mg), peanut butter (136 mg), oat drink (101 mg) and others now carry it, so the blood-pressure check can see them.', refs:['usda'], fix:'Added' },
+  { topic:'Nutrition', title:'Spirulina and B12', value:'0 µg', text:'USDA lists no vitamin B12 in dried spirulina. A lab study found 83% of the B12-like compound in spirulina tablets was pseudovitamin B12, a different molecule.', refs:['usda','watanabe1999'], fix:'Removed' },
+  { topic:'Nutrition', title:'What is still a guess', value:'', text:'Plant drinks and protein powders differ by brand and fortification. Collagen uses USDA’s gelatin powder as a stand-in, oat drink has no saturated-fat value, and liquids are taken as 1 g per ml.', refs:['usda'] },
+
+  { topic:'Compounds', title:'Caffeine', value:'64 · 29 mg', text:'USDA: 64 mg in a 30 ml espresso and 29 mg in a cup of green tea. Twenty café espressos differed six-fold; the strongest held 322 mg.', refs:['usda','crozier2012'] },
+  { topic:'Compounds', title:'Matcha', value:'38–89 mg', text:'Matcha powder holds 19–44 mg of caffeine per gram, so a 2 g teaspoon gives 38–89 mg. The app now uses 64 mg, up from 34. Its theanine and EGCG figures are rough estimates from two trial samples.', refs:['kochman2021','unno2018'], fix:'Corrected' },
+  { topic:'Compounds', title:'Curcumin in turmeric', value:'3.1%', text:'Pure turmeric powders averaged 3.14% curcumin by weight, about 47 mg in half a teaspoon. Curry powders held far less.', refs:['tayyem2006'] },
+  { topic:'Compounds', title:'Piperine in pepper', value:'4.4%', text:'Black pepper averaged 4.4 g of piperine per 100 g in a Korean survey, about 13 mg in a 0.3 g pinch. The app had 16 mg.', refs:['lee2021'], fix:'Corrected' },
+  { topic:'Compounds', title:'Anthocyanins', value:'163 mg', text:'USDA’s flavonoid database gives raw blueberries 163 mg of anthocyanidins per 100 g and strawberries 27 mg. The app had applied the 100 g figure to a 111 g serving.', refs:['usdaflav'], fix:'Corrected' },
+  { topic:'Compounds', title:'Theanine in tea', value:'8 mg', text:'A 200 ml cup of green tea held 7.9 mg of L-theanine and a cup of black tea 24 mg. Brewing time mattered most.', refs:['keenan2011'] },
+  { topic:'Compounds', title:'Coumarin in cinnamon', value:'3 g/kg', text:'Cassia cinnamon averages about 3,000 mg of coumarin per kg, so half a teaspoon carries about 4 mg. The app had 0.8 mg. Ceylon cinnamon has very little.', refs:['bfr'], fix:'Corrected' },
+  { topic:'Compounds', title:'Beta-carotene', value:'0.53 mg', text:'Mango was listed with 640 mg of beta-carotene. USDA’s figure is 640 µg per 100 g, a thousand times less; the serving now shows 0.53 mg.', refs:['usda'], fix:'Corrected' },
+  { topic:'Compounds', title:'Taken out', value:'', text:'About 60 values had no source that could be checked, among them glutathione, dopamine, bromelain, gingerol, phycocyanin, lactoferrin and CoQ10. Yogurt “probiotics” was a cell count shown as milligrams.', refs:[], fix:'Removed' },
+  { topic:'Compounds', title:'What is still a guess', value:'', text:'Tea catechins use USDA’s flavoured brewed green tea entry, because the plain one is absent. All plant compounds swing widely with variety, season and preparation.', refs:['usdaflav'] },
+
+  { topic:'Pairings', title:'Turmeric and black pepper', value:'1 study', text:'In 1998, 20 mg of piperine taken with 2 g of curcumin raised blood curcumin 20-fold in healthy volunteers. A drink here holds about 47 mg of curcumin, and no health outcome was measured.', refs:['shoba1998'], fix:'Reworded' },
+  { topic:'Pairings', title:'Caffeine and theanine', value:'50 + 100 mg', text:'Trials pairing about 50 mg of caffeine with 100 mg of theanine found better attention for an hour or two. A cup of green tea has about 8 mg of theanine, far below the tested dose.', refs:['owen2008','camfield2014','keenan2011'], fix:'Reworded' },
+  { topic:'Pairings', title:'Vitamin C and iron', value:'', text:'Adding vitamin C to a meal countered the drop in iron absorption caused by phytate in an isotope study. It acts on plant iron eaten at the same time.', refs:['hallberg1989'], fix:'Reworded' },
+  { topic:'Pairings', title:'Tea, coffee and iron', value:'50–90%', text:'Drinks with 20–50 mg of polyphenols cut iron absorption from a bread meal by 50–70%, and richer ones by 60–90%. The study tested black tea, coffee, cocoa and herb teas, not green tea.', refs:['hurrell1999'], fix:'Reworded' },
+  { topic:'Pairings', title:'Calcium and iron', value:'300 mg', text:'300–600 mg of calcium cut iron absorption from one meal by 50–60%. Long-term studies of higher calcium intake show no change in iron status, so the effect may be short-lived.', refs:['hallberg1991','lonnerdal2010'], fix:'Reworded' },
+  { topic:'Pairings', title:'Fat and carotenoids', value:'×2.6–15', text:'Adding 150 g of avocado to salsa or salad raised carotenoid absorption 2.6 to 15 times in 11 volunteers. Half that amount worked as well.', refs:['unlu2005'] },
+  { topic:'Pairings', title:'What is still a guess', value:'', text:'When a pairing card appears is the app’s own rule: 25 mg of vitamin C, 1 mg of iron, 300 mg of calcium, 5 g of fat. The studies used test meals, not these drinks.', refs:[] },
+
+  { topic:'Cautions', title:'Caffeine', value:'200 · 400 mg', text:'EFSA: single doses up to 200 mg and up to 400 mg a day raise no safety concern for healthy adults. 100 mg may disturb sleep in some people. The app’s old line was 150 mg.', refs:['efsacaffeine','efsa2015'], fix:'Threshold corrected' },
+  { topic:'Cautions', title:'Caffeine in pregnancy', value:'200 mg/day', text:'EFSA puts the level of no concern at 200 mg a day in pregnancy and breastfeeding. WHO advises women taking more than 300 mg a day to cut down.', refs:['efsacaffeine','whoelena'], fix:'Added' },
+  { topic:'Cautions', title:'Caffeine and blood pressure', value:'+8/6 mmHg', text:'In people with hypertension, 200–300 mg of caffeine raised blood pressure by about 8/6 mmHg for three hours or more. Habitual coffee showed no long-term rise.', refs:['mesas2011'], fix:'Threshold corrected' },
+  { topic:'Cautions', title:'Sodium', value:'460 mg', text:'WHO advises under 2,000 mg of sodium a day; the AHA says 2,300 mg at most and 1,500 mg ideally. The app flags a drink at 460 mg, FDA’s 20% line.', refs:['whosodium','ahasodium','fdadv'], fix:'Threshold corrected' },
+  { topic:'Cautions', title:'Saturated fat', value:'4 g', text:'The AHA advises under 6% of energy, about 13 g a day; WHO says under 10%. In trials coconut oil raised LDL cholesterol by about 10 mg/dL against other plant oils.', refs:['ahasat','whodiet','neelakantan2020'], fix:'Threshold corrected' },
+  { topic:'Cautions', title:'Potassium', value:'3,510 mg', text:'WHO suggests at least 3,510 mg a day for adults. In kidney disease it can build up: kidney diets call 200 mg a serving high, and KDIGO says limits are set person by person.', refs:['whodiet','nkf','kdigo2024'], fix:'Reworded' },
+  { topic:'Cautions', title:'Protein and kidneys', value:'0.8 g/kg', text:'KDIGO suggests 0.8 g of protein per kg of body weight a day for adults with CKD stages 3–5, and avoiding more than 1.3 g. The 25 g flag is the app’s own cut-off.', refs:['kdigo2024'], fix:'Reworded' },
+  { topic:'Cautions', title:'Vitamin K and warfarin', value:'', text:'The advice is to eat a steady amount of vitamin K from week to week. Half an avocado has 14 µg, 12% of the daily value, so it is no longer flagged alone; 2 g of matcha has 58 µg.', refs:['medlinewarfarin','usda','mext'], fix:'Corrected' },
+  { topic:'Cautions', title:'Coumarin', value:'0.1 mg/kg', text:'EFSA’s tolerable daily intake is 0.1 mg per kg of body weight: 6 mg at 60 kg, not the 5 mg at 70 kg the app gave. About 2 g of cassia cinnamon a day reaches it.', refs:['efsa2008','bfr'], fix:'Corrected' },
+  { topic:'Cautions', title:'Honey and babies', value:'under 1', text:'Honey can contain the bacteria that cause botulism. The CDC says not to feed it to a child younger than one year.', refs:['cdc'] },
+  { topic:'Cautions', title:'Allergens', value:'9', text:'Milk, tree nuts and peanuts are among the nine major allergens FDA lists. Yogurt and whey now carry a milk warning; before, they had none.', refs:['fda'], fix:'Added' },
+  { topic:'Cautions', title:'Oats and gluten', value:'88%', text:'In a Canadian survey, 88% of 133 commercial oat samples held more than 20 mg of gluten per kg. Only oats certified pure suited a gluten-free diet, so look for that label on an oat drink.', refs:['koerner2011'], fix:'Reworded' },
+  { topic:'Cautions', title:'Spirulina', value:'', text:'MedlinePlus finds too little reliable evidence for most uses. It warns that contaminated products can damage the liver, and that people with autoimmune disease should avoid it.', refs:['medlinealgae'], fix:'Reworded' },
+  { topic:'Cautions', title:'Green tea extracts', value:'800 mg', text:'EFSA considers brewed green tea generally safe. Supplements giving 800 mg of EGCG a day or more raised liver enzymes in trials.', refs:['efsa2018'], fix:'Added' },
+  { topic:'Cautions', title:'Not covered', value:'', text:'Grapefruit is not an ingredient, so its medicine interactions do not arise. Reflux notes (pineapple, coffee), bleeding notes (ginger, turmeric) and the chia blood-pressure note were dropped: no source read supported them.', refs:[], fix:'Removed' },
+
+  { topic:'Evidence', title:'Turmeric', value:'', text:'NCCIH: not enough is known to say turmeric or curcumin helps any health condition; early knee-arthritis results are positive. Some high-absorption supplements have harmed the liver.', refs:['nccihturmeric'], fix:'Claim removed' },
+  { topic:'Evidence', title:'Ginger and nausea', value:'12 trials', text:'Across 12 trials with 1,278 women, ginger eased nausea in pregnancy but not vomiting. Most trials tested supplements, not a teaspoon of fresh root.', refs:['viljoen2014','nccihginger'], fix:'Reworded' },
+  { topic:'Evidence', title:'Cinnamon and blood sugar', value:'', text:'A Cochrane review of 10 trials, at about 2 g a day, found no significant effect on HbA1c, insulin or after-meal glucose. “Blood sugar regulation” was removed.', refs:['leach2012'], fix:'Claim removed' },
+  { topic:'Evidence', title:'Green tea', value:'', text:'NCCIH calls the cancer studies inconsistent. A Cochrane review found 0.04 kg of extra weight loss in trials outside Japan. “Cancer-protective” and “metabolism boost” were removed.', refs:['nccihgreentea','filippini2020','jurgens2012'], fix:'Claim removed' },
+  { topic:'Evidence', title:'Collagen and skin', value:'', text:'A 2021 analysis of 19 trials found better hydration and elasticity. A 2025 analysis of 23 trials found no effect in trials without company funding or of high quality.', refs:['demiranda2021','myung2025'], fix:'Reworded' },
+  { topic:'Evidence', title:'Honey and coughs', value:'6 trials', text:'In six trials with 899 children, honey probably eased cough more than no treatment or placebo. It is never for babies under one.', refs:['oduwole2018','cdc'], fix:'Reworded' },
+  { topic:'Evidence', title:'Whey and muscle', value:'49 trials', text:'Protein supplements added to the muscle and strength gained from resistance training. Above about 1.6 g of protein per kg a day, no further gain appeared.', refs:['morton2018'], fix:'Reworded' },
+  { topic:'Evidence', title:'Coffee', value:'', text:'Across 201 meta-analyses coffee was linked with benefit more often than harm. These are associations, not proof of cause; “liver protection” was reworded.', refs:['poole2017'], fix:'Reworded' },
+  { topic:'Evidence', title:'Oat drink and cholesterol', value:'3 g/day', text:'EFSA accepts that 3 g of oat beta-glucan a day lowers LDL cholesterol, and US rules ask 0.75 g per serving. USDA measured no fibre in its oat drink sample, so the app no longer credits it.', refs:['efsa2010','cfr10181','usda'], fix:'Claim removed' },
+  { topic:'Evidence', title:'Removed outright', value:'', text:'“Heavy metal detox”, “anti-aging”, “antioxidant powerhouse”, “gut lining repair”, “hormonal balance” and similar lines had no human evidence that could be checked.', refs:[], fix:'Claim removed' },
+  { topic:'Evidence', title:'How to read the labels', value:'', text:'Good evidence: pooled trials agree. Some: a few trials, or trials of supplements. Weak: small or conflicting studies. Association: seen in populations, cause unproven. None of it is medical advice.', refs:[] },
+
+  { topic:'Taste', title:'Eight axes', value:'5 + 3', text:'Sweet, sour, salty, bitter and umami are the five basic tastes, each with its own receptor cells. Pungency, astringency and body are mouthfeel, added by this app.', refs:['chandrashekar2006'] },
+  { topic:'Taste', title:'Sweet masks bitter and sour', value:'', text:'Tastes in a mixture mostly suppress one another, and sweetness is the least suppressed. The model lets sweetness lower bitterness and sourness.', refs:['keast2003','green2010'] },
+  { topic:'Taste', title:'Salt masks bitter', value:'', text:'Sodium salts suppress bitterness, which lets other flavours come forward.', refs:['breslin1997'] },
+  { topic:'Taste', title:'Astringency', value:'', text:'The cited review lists sweetness and viscosity among the things that change astringency. It did not test milk or fat, as the note claimed; the 40% drop for creamy drinks is the app’s estimate.', refs:['lesschaeve2005'], fix:'Note corrected' },
+  { topic:'Taste', title:'Chilli burn', value:'', text:'Rinsing with 10% sugar water or cold whole milk cut capsaicin burn equally, and milk with 0% or 10% fat worked the same. The model now lowers pungency for sweetness and dairy, not for fat.', refs:['nasrawi1990'], fix:'Model corrected' },
+  { topic:'Taste', title:'What is still a guess', value:'', text:'Every 0–5 score, the dilution rule and the size of each masking effect are this app’s estimates. No study measured these drinks.', refs:[] },
 ];
 
 // ====================== UI ======================
-// One drink pane (type · answer · glass · Mix | Nutrition | Compounds | Health) and one picker pane.
+// One drink pane (type · answer · glass · Mix | Nutrition | Compounds | Health | Taste), one picker pane, and a Knowledge view.
 // Nothing scrolls: lists page instead (ui-ux-style rules 33, 36, 37).
 const DRINK_TYPES = ['Smoothie','Yogurt Bowl','Coffee','Juice','Shake'];
 let currentCategory = 'All';
 let currentDrinkType = 'Smoothie';
 let mix = []; // {id, qty} where qty is number of servings
-const ui = { page: 0, view: 'mix', lp: {} };
+const ui = { page: 0, view: 'mix', lp: {}, know: false, kTopic: null, kPage: 0 };
 const $ = id => document.getElementById(id);
 const ICON = {
   good: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -656,7 +854,15 @@ const ICON = {
   danger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
 };
 
+ICON.note = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>';
+
 function getIng(id) { return INGREDIENTS.find(i => i.id === id); }
+// numbered citation chips that open the source; the numbers match the Knowledge view's reference list
+const refNo = id => REFS.findIndex(r => r.id === id) + 1;
+const attr = s => s.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
+const cites = refs => (refs || []).filter(refNo).map(id => { const r = REFS[refNo(id) - 1]; return `<a class="cite" href="${r.url}" target="_blank" rel="noopener" title="${attr(r.cite)}" aria-label="Source ${refNo(id)}">${refNo(id)}</a>`; }).join('');
+const EV = { good: 'good evidence', some: 'some evidence', weak: 'weak evidence', link: 'association only' };
+const knowLink = topic => `<button class="know-link" type="button" data-know="${topic}">Sources</button>`;
 
 // ---------- picker ----------
 function renderCategories() {
@@ -669,7 +875,7 @@ function renderIngredients() {
   const q = $('q').value.trim().toLowerCase();
   let items = INGREDIENTS;
   if (currentCategory !== 'All') items = items.filter(i => i.cat === currentCategory);
-  if (q) items = items.filter(i => (i.name + ' ' + i.cat + ' ' + i.benefits.join(' ')).toLowerCase().includes(q));
+  if (q) items = items.filter(i => (i.name + ' ' + i.cat + ' ' + i.findings.map(f => f.t).join(' ')).toLowerCase().includes(q));
   $('tiles').innerHTML = items.length ? items.map(i => {
     const m = mix.find(x => x.id === i.id);
     return `<div class="tile${m ? ' in' : ''}" title="${i.name} · ${i.serving}"><span class="em">${i.emoji}</span>
@@ -679,11 +885,11 @@ function renderIngredients() {
   paginate();
 }
 $('tiles').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addToMix(b.dataset.add); };
-$('q').addEventListener('input', () => { ui.page = 0; renderIngredients(); });
+$('q').addEventListener('input', () => { ui.page = 0; if (ui.know) setKnow(false); renderIngredients(); });
 
 /* split a grid's items into pages that fit its box; data-stretch grows rows to fill */
 function fitPages(root, pager, key) {
-  const items = [...root.children].filter(x => x.classList.contains('tile'));
+  const items = [...root.children].filter(x => !x.classList.contains('p-empty'));
   items.forEach(t => t.classList.remove('off'));
   pager.innerHTML = '';
   if (root.dataset.stretch) root.style.gridAutoRows = '';
@@ -749,32 +955,38 @@ function renderDrinkViews() {
     return `<div class="mrow"><span class="em">${i.emoji}</span><span class="nm">${i.name}</span>
       <span class="qty"><button data-q="${m.id}" data-d="-0.25" aria-label="Less ${i.name}">−</button><span class="v" title="${m.qty}× ${i.serving}">${m.qty}×<span class="vs"> ${i.serving.split('(')[0].trim()}</span></span><button data-q="${m.id}" data-d="0.25" aria-label="More ${i.name}">+</button></span>
       <button class="x" data-rm="${m.id}" aria-label="Remove ${i.name}">✕</button></div>`; }).join('');
-  // Nutrition: six macro tiles, then micronutrients by % of daily value
+  // Nutrition: six macro tiles, then micronutrients by % of the FDA daily value
   const mac = (v, u, n, hi) => `<div class="macro${hi ? ' hi' : ''}"><b>${v}<span class="mono" style="font-size:11px"> ${u}</span></b><span>${n}</span></div>`;
   const micros = Object.keys(t.micros).filter(k => t.micros[k] > 0.01)
-    .sort((x, y) => t.micros[y] / (a.MICRO_RDA[y] || 1) - t.micros[x] / (a.MICRO_RDA[x] || 1));
+    .sort((x, y) => t.micros[y] / (DV[y] || 1) - t.micros[x] / (DV[x] || 1));
   $('nutriView').innerHTML = `<div class="macros">${mac(Math.round(t.macros.cal), 'kcal', 'energy')}${mac(t.macros.protein.toFixed(1), 'g', 'protein')}${mac(t.macros.carb.toFixed(1), 'g', 'carbs')}
-      ${mac(t.macros.fat.toFixed(1), 'g', 'fat')}${mac(t.macros.fiber.toFixed(1), 'g', 'fiber')}${mac(t.macros.sugar.toFixed(1), 'g', 'sugar', t.macros.sugar > 30)}</div>
-    ${micros.length ? `<div class="sub-lbl">Micronutrients · % daily value</div><div class="plist">${micros.map(k => { const val = t.micros[k], pct = Math.min(100, val / (a.MICRO_RDA[k] || 1) * 100);
-      return `<div class="bar-row"><span>${a.MICRO_NAMES[k] || k}</span><span class="v">${val < 1 ? val.toFixed(2) : val.toFixed(1)} ${a.MICRO_UNITS[k] || ''}</span><span class="bar"><i style="width:${pct}%;${pct > 80 ? 'background:var(--good)' : pct > 40 ? '' : 'background:var(--text-muted)'}"></i></span><span class="pct${pct > 80 ? ' good' : ''}">${Math.round(pct)}%</span></div>`; }).join('')}</div>` : ''}`;
+      ${mac(t.macros.fat.toFixed(1), 'g', 'fat')}${mac(t.macros.fiber.toFixed(1), 'g', 'fiber')}${mac(t.macros.sugar.toFixed(1), 'g', 'sugar', t.macros.sugar >= LIMITS.sugar)}</div>
+    ${micros.length ? `<div class="sub-lbl">Micronutrients · % daily value</div><div class="plist">${micros.map(k => { const val = t.micros[k], pct = Math.min(100, val / (DV[k] || 1) * 100);
+      return `<div class="bar-row"><span>${a.MICRO_NAMES[k] || k}</span><span class="v">${val < 1 ? val.toFixed(2) : val.toFixed(1)} ${a.MICRO_UNITS[k] || ''}</span><span class="bar"><i style="width:${pct}%;${pct > 80 ? 'background:var(--good)' : pct > 40 ? '' : 'background:var(--text-muted)'}"></i></span><span class="pct${pct > 80 ? ' good' : ''}">${Math.round(pct)}%</span></div>`; }).join('')}</div>` : ''}
+    <div class="d-foot wide">USDA values per serving · FDA daily values ${knowLink('Nutrition')}</div>`;
   // Compounds: strongest first, bar relative to the largest
   const comps = Object.keys(t.compounds).filter(k => t.compounds[k] > 0.01).sort((x, y) => t.compounds[y] - t.compounds[x]).slice(0, 16);
   const max = Math.max(1e-9, ...comps.map(k => t.compounds[k]));
   const fmt = v => v >= 1000 ? (v / 1000).toFixed(1) + ' g' : v >= 1 ? v.toFixed(1) + ' mg' : (v * 1000).toFixed(0) + ' µg';
-  $('compView').innerHTML = comps.length ? `<div class="plist">${comps.map(k => `<div class="bar-row cmp"><span>${a.COMPOUND_NAMES[k] || k}</span><span class="v">${fmt(t.compounds[k])}</span><span class="bar"><i style="width:${t.compounds[k] / max * 100}%"></i></span></div>`).join('')}</div>`
-    : empty('No notable compounds');
-  // Health: cautions first, then synergies and condition notes; benefits as chips
+  $('compView').innerHTML = (comps.length ? `<div class="plist">${comps.map(k => `<div class="bar-row cmp"><span>${a.COMPOUND_NAMES[k] || k}</span><span class="v">${fmt(t.compounds[k])}</span><span class="bar"><i style="width:${t.compounds[k] / max * 100}%"></i></span></div>`).join('')}</div>`
+    : empty('No compounds with a checked figure')) + `<div class="d-foot wide">Typical amounts · real foods vary ${knowLink('Compounds')}</div>`;
+  // Health: cautions first, then what studies found (with the strength of the evidence) and supportive facts
   const cards = [];
-  a.allWarnings.forEach(w => cards.push([w.type === 'danger' ? 'danger' : 'warn', w.cond, w.note, `from ${w.source}`]));
-  a.activeInteractions.filter(x => x.type !== 'good').forEach(x => cards.push(['warn', x.title, x.msg]));
-  a.diseaseAlerts.forEach(d => d.flags.forEach(f => cards.push(['warn', d.condition, f])));
-  a.activeInteractions.filter(x => x.type === 'good').forEach(x => cards.push(['good', x.title, x.msg]));
-  a.diseaseAlerts.forEach(d => d.positives.forEach(p => cards.push(['good', d.condition, p])));
-  const cautions = cards.filter(c => c[0] !== 'good').length;
-  $('healthView').innerHTML = `<div class="plist">${cards.map(([k, ti, msg, src]) => `<div class="alert ${k}">${ICON[k]}<div><b>${ti}</b>${msg}${src ? `<div class="src">${src}</div>` : ''}</div></div>`).join('')
-      || '<div class="alert good">' + ICON.good + '<div><b>No cautions</b>Nothing flagged for this mix</div></div>'}</div>
-    ${a.allBenefits.size ? `<div class="benefits">${[...a.allBenefits].map(b => `<span class="benefit">${b}</span>`).join('')}</div>` : ''}
-    <div class="d-foot">Estimates · not medical advice</div>`;
+  a.allWarnings.forEach(w => cards.push({ k: w.type === 'danger' ? 'danger' : 'warn', ti: w.cond, msg: w.note, src: w.sources.join(', '), refs: w.refs }));
+  a.activeInteractions.filter(x => x.type !== 'good').forEach(x => cards.push({ k: 'warn', ti: x.title, msg: x.msg(t), refs: x.refs }));
+  a.diseaseAlerts.filter(d => d.flags.length).forEach(d => cards.push({ k: 'warn', ti: d.condition, msg: d.flags.map(f => f.msg).join(' '), refs: [...new Set(d.flags.flatMap(f => f.refs))] }));
+  a.activeInteractions.filter(x => x.type === 'good').forEach(x => cards.push({ k: 'note', ti: x.title, msg: x.msg(t), refs: x.refs, ev: x.ev }));
+  a.findings.forEach(f => cards.push({ k: 'note', ti: f.sources.join(', '), msg: f.t + '.', refs: f.refs, ev: f.ev }));
+  a.diseaseAlerts.filter(d => d.positives.length).forEach(d => cards.push({ k: 'good', ti: d.condition, msg: d.positives.map(f => f.msg).join(' '), refs: [...new Set(d.positives.flatMap(f => f.refs))] }));
+  const cautions = cards.filter(c => c.k === 'warn' || c.k === 'danger').length;
+  // "High in": FDA's line of 20% of a daily value or more in the whole drink
+  const high = Object.keys(t.micros).filter(k => k !== 'sodium' && DV[k] && t.micros[k] / DV[k] >= .2).sort((x, y) => t.micros[y] / DV[y] - t.micros[x] / DV[x]).map(k => a.MICRO_NAMES[k] || k);
+  if (t.macros.fiber >= DV.fiber * .2) high.unshift('Fibre');
+  if (t.macros.protein >= DV.protein * .2) high.unshift('Protein');
+  $('healthView').innerHTML = `<div class="plist">${cards.map(c => `<div class="alert ${c.k}">${ICON[c.k]}<div><b>${c.ti}${c.ev ? `<span class="ev">${EV[c.ev]}</span>` : ''}</b>${c.msg}<div class="src">${c.src ? `from ${c.src} ` : ''}${cites(c.refs)}</div></div></div>`).join('')
+      || '<div class="alert note">' + ICON.note + '<div><b>No flags</b>None of the app’s checks fired for this mix. That is not a safety check.</div></div>'}</div>
+    ${high.length ? `<div class="benefits" title="20% of the FDA daily value or more in this drink"><span class="sub-lbl">High in</span>${high.slice(0, 8).map(b => `<span class="benefit">${b}</span>`).join('')}</div>` : ''}
+    <div class="d-foot"><span class="wide">Study findings and estimates · </span>not medical advice ${knowLink('Cautions')}</div>`;
   $('dtabs').querySelector('[data-dv="health"]').innerHTML = `Health${cautions ? `<span class="badge">${cautions}</span>` : ''}`;
   renderTaste();
   fitDrinkView();
@@ -835,6 +1047,12 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); document.querySelector('.topbar').classList.add('searching'); $('q').focus(); return; }
   if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; $('q').blur(); document.querySelector('.topbar').classList.remove('searching'); ui.page = 0; return renderIngredients(); }
   if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+  if (ui.know) {
+    const k = { ArrowDown: () => turnKnow(1), PageDown: () => turnKnow(1), ArrowUp: () => turnKnow(-1), PageUp: () => turnKnow(-1),
+                ArrowRight: () => stepKnowTopic(1), ArrowLeft: () => stepKnowTopic(-1), Escape: () => setKnow(false) }[e.key];
+    if (k) { e.preventDefault(); k(); }
+    return;
+  }
   if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); turnPage(1); }
   else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); turnPage(-1); }
 });
@@ -921,9 +1139,8 @@ function hexToRgb(hex) {
 }
 
 // ====================== TASTE ======================
-// Eight sensory dimensions: the five basic tastes (Chandrashekar et al. 2006, Nature 444:288) plus three standard
-// mouthfeel / chemesthesis attributes used by beverage sensory panels. Scores (0–5) are estimates of what one serving
-// adds to a ~300 g drink.
+// Eight sensory dimensions: the five basic tastes (Chandrashekar et al. 2006, Nature 444:288) plus three mouthfeel /
+// chemesthesis attributes chosen by this app. Scores (0–5) are the app's estimates of what one serving adds to a ~300 g drink.
 const TASTE_AXES = [
   ['sweet', 'Sweet'], ['sour', 'Sour'], ['salty', 'Salty'], ['bitter', 'Bitter'],
   ['umami', 'Umami'], ['pungent', 'Pungent'], ['astringent', 'Astringent'], ['body', 'Body'],
@@ -958,21 +1175,23 @@ const TASTE = {
   coconut_water: [1.2, 0.2, 0.6, 0,   0,   0,   0,   0],
 };
 const CREAMY = ['avocado', 'almond_milk', 'oat_milk', 'greek_yogurt', 'coconut_milk', 'peanut_butter', 'whey_protein'];
+const DAIRY = ['greek_yogurt', 'whey_protein'];
 function tasteProfile() {
   if (!mix.length) return null;
   const v = TASTE_AXES.map(() => 0);
-  let grams = 0, creamyG = 0;
+  let grams = 0, creamyG = 0, dairyG = 0;
   mix.forEach(m => { const s = TASTE[m.id], g = getIng(m.id).g * m.qty; grams += g;
     if (CREAMY.includes(m.id)) creamyG += g;
+    if (DAIRY.includes(m.id)) dairyG += g;
     if (s) s.forEach((x, i) => v[i] += x * m.qty); });
   const dilute = Math.min(1.5, 300 / Math.max(200, grams));       // a bigger glass tastes milder
   for (let i = 0; i < v.length; i++) v[i] *= dilute;
-  const [SW, SO, SA, BI, , PU, AS] = [0, 1, 2, 3, 4, 5, 6], c = grams ? creamyG / grams : 0;
+  const [SW, SO, SA, BI, , PU, AS] = [0, 1, 2, 3, 4, 5, 6], c = grams ? creamyG / grams : 0, d = grams ? dairyG / grams : 0;
   const sweet = Math.min(5, v[SW]), salty = Math.min(5, v[SA]);
-  v[BI] *= (1 - 0.08 * sweet) * (1 - 0.1 * salty);   // sweetness and salt mask bitterness (Keast & Breslin 2003; Breslin & Beauchamp 1997)
-  v[SO] *= 1 - 0.06 * sweet;                          // sweetness masks sourness (Keast & Breslin 2003)
-  v[AS] *= 1 - 0.4 * c;                               // milk proteins and fat bind polyphenols (Lesschaeve & Noble 2005)
-  v[PU] *= 1 - 0.3 * c;                               // dairy and fat soften the burn (Nasrawi & Pangborn 1990)
+  v[BI] *= (1 - 0.08 * sweet) * (1 - 0.1 * salty);   // sweetness and salt mask bitterness (Keast & Breslin 2003; Green et al. 2010; Breslin & Beauchamp 1997)
+  v[SO] *= 1 - 0.06 * sweet;                          // sweetness masks sourness (Keast & Breslin 2003; Green et al. 2010)
+  v[AS] *= 1 - 0.4 * c;                               // thicker, creamier drinks: viscosity changes astringency (Lesschaeve & Noble 2005); the size is the app's estimate
+  v[PU] *= (1 - 0.06 * sweet) * (1 - 0.3 * d);        // sugar and milk cut chilli burn equally; milk fat made no difference (Nasrawi & Pangborn 1990)
   return v.map(x => Math.round(Math.min(5, Math.max(0, x)) * 10) / 10);
 }
 function renderTaste() {
@@ -992,7 +1211,7 @@ function renderTaste() {
   v.forEach((x, i) => { const [px, py] = pt(i, x); s += `<circle class="pt" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3"/><circle class="hit" data-a="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11"><title>${TASTE_AXES[i][1]} ${x.toFixed(1)} / 5</title></circle>`; });
   const open = ui.tasteSrc ? '' : ' hidden';
   el.innerHTML = `<div class="t-head"><div class="t-sum">${sum}</div><button class="t-info" id="tInfo" aria-expanded="${!!ui.tasteSrc}" aria-label="How the taste profile is worked out">i</button></div>
-    <div class="t-src"${open}>Five basic tastes (Chandrashekar et al. 2006) plus pungency, astringency and body, scored 0–5 per serving (estimates) and diluted by the drink's weight. Sweetness and salt mask bitterness (Keast &amp; Breslin 2003; Breslin &amp; Beauchamp 1997); milk and fat soften astringency (Lesschaeve &amp; Noble 2005) and spice burn (Nasrawi &amp; Pangborn 1990).</div>
+    <div class="t-src"${open}>Five basic tastes plus pungency, astringency and body. Every 0–5 score is the app’s estimate, diluted by the drink’s weight. Sweetness masks bitter and sour, salt masks bitter, creamy drinks taste less dry, and sugar and dairy cut spice burn. ${knowLink('Taste')}</div>
     <div class="t-wrap"><svg class="t-radar" id="tRadar" viewBox="0 0 340 236" role="img" aria-label="Taste profile: ${TASTE_AXES.map(([, n], i) => `${n} ${v[i]}`).join(', ')}">${s}</svg><div class="t-tip" id="tTip" hidden></div></div>`;
   $('tInfo').onclick = () => { ui.tasteSrc = !ui.tasteSrc; renderTaste(); fitDrinkView(); };
   const radar = $('tRadar'), tip = $('tTip');
@@ -1006,9 +1225,9 @@ function renderTaste() {
 // ====================== ANALYSIS (totals, interactions, condition checks) ======================
 function analyze() {
   // Compute totals
-  const totals = { macros:{cal:0,protein:0,fat:0,carb:0,fiber:0,sugar:0}, micros:{}, compounds:{} };
-  const allBenefits = new Set();
-  const allWarnings = [];
+  const totals = { macros:{cal:0,protein:0,fat:0,carb:0,fiber:0,sugar:0,sat:0}, micros:{}, compounds:{} };
+  const findings = [];      // what studies found, one entry per statement, with the ingredients it comes from
+  const allWarnings = [];   // one entry per condition
 
   mix.forEach(m => {
     const ing = getIng(m.id);
@@ -1023,24 +1242,14 @@ function analyze() {
     Object.keys(ing.compounds).forEach(k => {
       totals.compounds[k] = (totals.compounds[k]||0) + ing.compounds[k] * q;
     });
-    // Benefits
-    ing.benefits.forEach(b => allBenefits.add(b));
-    // Warnings
-    ing.warnings.forEach(w => allWarnings.push({...w, source: ing.name}));
+    // Findings and warnings; the same one from two ingredients is listed once
+    ing.findings.forEach(f => { const e = findings.find(x => x.t === f.t); if (e) e.sources.push(ing.name); else findings.push({...f, sources: [ing.name]}); });
+    ing.warnings.forEach(w => { const e = allWarnings.find(x => x.cond === w.cond); if (e) e.sources.push(ing.name); else allWarnings.push({...w, sources: [ing.name]}); });
   });
 
-  // Check interactions
-  const activeInteractions = [];
-  const compoundKeys = Object.keys(totals.compounds).filter(k => totals.compounds[k] > 0);
-  INTERACTIONS.forEach(inter => {
-    if(inter.check) {
-      const enriched = mix.map(m => ({...getIng(m.id), qty: m.qty}));
-      if(inter.check(enriched)) activeInteractions.push(inter);
-    } else {
-      const allPresent = inter.compounds.every(c => compoundKeys.includes(c));
-      if(allPresent) activeInteractions.push(inter);
-    }
-  });
+  // Pairings
+  const ids = mix.map(m => m.id);
+  const activeInteractions = INTERACTIONS.filter(x => x.check(totals, ids));
 
   // Disease checks
   const diseaseAlerts = [];
@@ -1058,8 +1267,8 @@ function analyze() {
     egcg:'EGCG', anthocyanins:'Anthocyanins', pterostilbene:'Pterostilbene', quercetin:'Quercetin',
     chlorogenicAcid:'Chlorogenic Acid', gingerol:'Gingerol', cinnamaldehyde:'Cinnamaldehyde',
     bromelain:'Bromelain', phycocyanin:'Phycocyanin', betaGlucan:'Beta-Glucan',
-    lauricAcid:'Lauric Acid', oleicAcid:'Oleic Acid', betaSitosterol:'Beta-Sitosterol',
-    lutein:'Lutein', glutathione:'Glutathione', dopamine:'Dopamine', serotonin:'Serotonin',
+    lauricAcid:'Lauric Acid', oleicAcid:'Oleic Acid', betaSitosterol:'Beta-Sitosterol', lactose:'Lactose', caprylicAcid:'Caprylic Acid',
+    lutein:'Lutein + Zeaxanthin', glutathione:'Glutathione', dopamine:'Dopamine', serotonin:'Serotonin',
     tryptophan:'Tryptophan', resistantStarch:'Resistant Starch', mangiferin:'Mangiferin',
     betaCarotene:'Beta-Carotene', ellagicAcid:'Ellagic Acid', pelargonidin:'Pelargonidin',
     fisetin:'Fisetin', coumarin:'Coumarin', eugenol:'Eugenol', proanthocyanidins:'Proanthocyanidins',
@@ -1084,21 +1293,53 @@ function analyze() {
     vitB6:'Vitamin B6', vitB12:'Vitamin B12', vitB3:'Niacin (B3)',
     folate:'Folate', calcium:'Calcium', iron:'Iron', potassium:'Potassium',
     magnesium:'Magnesium', manganese:'Manganese', zinc:'Zinc', copper:'Copper',
-    phosphorus:'Phosphorus', sodium:'Sodium', thiamin:'Thiamin',
+    phosphorus:'Phosphorus', sodium:'Sodium', thiamin:'Thiamin', riboflavin:'Riboflavin (B2)', selenium:'Selenium',
   };
   const MICRO_UNITS = {
     vitC:'mg', vitK:'µg', vitE:'mg', vitA:'µg', vitD:'µg', vitB6:'mg', vitB12:'µg', vitB3:'mg',
     folate:'µg', calcium:'mg', iron:'mg', potassium:'mg', magnesium:'mg', manganese:'mg',
-    zinc:'mg', copper:'mg', phosphorus:'mg', sodium:'mg', thiamin:'mg',
+    zinc:'mg', copper:'mg', phosphorus:'mg', sodium:'mg', thiamin:'mg', riboflavin:'mg', selenium:'µg',
   };
-  // RDA for % bar
-  const MICRO_RDA = {
-    vitC:90, vitK:120, vitE:15, vitA:900, vitD:20, vitB6:1.7, vitB12:2.4, vitB3:16,
-    folate:400, calcium:1000, iron:18, potassium:2600, magnesium:420, manganese:2.3,
-    zinc:11, copper:0.9, phosphorus:700, sodium:2300, thiamin:1.2,
-  };
-  return { totals, allBenefits, allWarnings, activeInteractions, diseaseAlerts, COMPOUND_NAMES, MICRO_NAMES, MICRO_UNITS, MICRO_RDA };
+  return { totals, findings, allWarnings, activeInteractions, diseaseAlerts, COMPOUND_NAMES, MICRO_NAMES, MICRO_UNITS };
 }
+
+// ====================== KNOWLEDGE VIEW ======================
+// A full view on wide screens (hidden under 900px): topic pills, fact cards with numbered citations, and the reference list.
+// Nothing scrolls: cards and references page with fitPages, like the ingredient tiles.
+const K_TOPICS = [...new Set(KNOW.map(k => k.topic)), 'References'];
+function renderKnow() {
+  ui.kTopic = ui.kTopic || K_TOPICS[0];
+  $('kTopics').innerHTML = K_TOPICS.map(x => `<button class="pill${x === ui.kTopic ? ' on' : ''}" role="tab" aria-selected="${x === ui.kTopic}" data-kt="${x}">${x}</button>`).join('');
+  const refs = ui.kTopic === 'References';
+  $('kFacts').hidden = refs; $('kRefs').hidden = !refs;
+  if (refs) $('kRefs').innerHTML = REFS.map((r, i) => `<a class="kref" href="${r.url}" target="_blank" rel="noopener" title="${attr(r.cite)}"><b>${i + 1}.</b><span>${r.cite}</span></a>`).join('');
+  else $('kFacts').innerHTML = KNOW.filter(k => k.topic === ui.kTopic).map(k =>
+    `<div class="kfact"><div class="kh"><h3>${k.title}</h3>${k.value ? `<span class="kv">${k.value}</span>` : ''}</div><p>${k.text}</p>
+      <div class="cites">${k.fix ? `<span class="fixed">${k.fix}</span>` : ''}${cites(k.refs)}</div></div>`).join('');
+  fitKnow();
+}
+const fitKnow = () => fitPages(ui.kTopic === 'References' ? $('kRefs') : $('kFacts'), $('kPager'), 'kPage');
+function setKnow(on, topic) {
+  if (on && narrowMQ.matches) return;                // Knowledge is a wide-screen view
+  ui.know = on;
+  if (topic && K_TOPICS.includes(topic)) { ui.kTopic = topic; ui.kPage = 0; }
+  document.body.classList.toggle('on-know', on);
+  $('know').hidden = !on;
+  $('knowBtn').setAttribute('aria-pressed', String(on));
+  if (on) renderKnow(); else { paginate(); fitDrinkView(); }
+}
+$('knowBtn').onclick = () => setKnow(!ui.know);
+$('kTopics').onclick = e => { const b = e.target.closest('[data-kt]'); if (b) { ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
+$('kPager').onclick = e => { const b = e.target.closest('[data-page]'); if (b) { ui.kPage = +b.dataset.page; fitKnow(); } };
+function turnKnow(d) { const p = ui.kPage + d; if (p < 0 || p >= ($('kPager').children.length || 1)) return; ui.kPage = p; fitKnow(); }
+function stepKnowTopic(d) { const i = K_TOPICS.indexOf(ui.kTopic) + d; if (i < 0 || i >= K_TOPICS.length) return; ui.kTopic = K_TOPICS[i]; ui.kPage = 0; renderKnow(); }
+let kWheelLock = 0;
+$('know').addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) < 20 || Date.now() < kWheelLock) return; kWheelLock = Date.now() + 500; turnKnow(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+new ResizeObserver(() => { if (ui.know) fitKnow(); }).observe($('kFacts'));
+new ResizeObserver(() => { if (ui.know) fitKnow(); }).observe($('kRefs'));
+narrowMQ.addEventListener('change', () => { if (narrowMQ.matches && ui.know) setKnow(false); });
+// the "Sources" links in the drink tabs open the matching topic
+$('dviews').addEventListener('click', e => { const b = e.target.closest('[data-know]'); if (b) setKnow(true, b.dataset.know); });
 
 // App-bar CTA: load a sample drink (cycles through a few classic combos)
 const SAMPLE_MIXES = [
@@ -1114,6 +1355,7 @@ function mixSample() {
   const s = SAMPLE_MIXES[sampleIdx];
   mix = s.items.filter(([id]) => getIng(id)).map(([id, qty]) => ({ id, qty }));
   currentDrinkType = s.type;
+  if (ui.know) setKnow(false);
   renderDrinkTypes(); update();
 }
 $('sampleBtn').onclick = mixSample;
