@@ -1,4 +1,4 @@
-const CACHE = "mixlab-v8";
+const CACHE = "mixlab-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,6 +26,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Video is streamed with range requests (206), which the cache cannot store: always from the network.
+  if (req.headers.has("range") || /\.mp4$/.test(new URL(req.url).pathname)) return;
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then((r) => {

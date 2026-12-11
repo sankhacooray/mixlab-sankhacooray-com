@@ -381,6 +381,16 @@ body.on-know .main { display: none; }
 .static-intro p { font-size: 14.5px; line-height: 1.55; color: var(--text-dim); }
 .static-intro a { color: var(--accent); }
 .about-close { position: absolute; top: 14px; right: 14px; }
+.about-grid { display: grid; gap: 14px; }
+.about-text { display: flex; flex-direction: column; gap: 12px; }
+.about-video { margin: 0; display: grid; gap: 6px; align-content: start; }
+.about-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--bg); }
+.about-video figcaption { font-size: 12.5px; color: var(--text-muted); }
+@media (max-width: 899px) { .about-video { order: -1; } .about-video figcaption { display: none; } }
+@media (min-width: 900px) {
+  .about-card:has(.about-grid) { width: min(1180px, 100%); }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; }
+}
 </style>
 <noscript><style>
 html, body { height: auto; overflow: auto; }
@@ -454,6 +464,8 @@ html, body { height: auto; overflow: auto; }
   <div class="about-card">
   <button class="iconbtn about-close" id="aboutClose" type="button" aria-label="Close" title="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2>A smoothie nutrition calculator that shows its sources</h2>
+  <div class="about-grid">
+  <div class="about-text">
   <p>MixLab builds a smoothie, juice, shake, coffee or yogurt bowl from 26 ingredients and totals what ends up in the
      glass: calories, protein, fat, carbohydrate, fibre and sugar, over twenty vitamins and minerals against the FDA
      daily values, and the active compounds in milligrams. Macros and micros are USDA FoodData Central values for the
@@ -471,6 +483,13 @@ html, body { height: auto; overflow: auto; }
      researched by <a href="https://sankhacooray.com/">Sankha Cooray</a>; the references were checked in December 2026.</p>
   <p>More drink labs: <a href="https://food.sankhacooray.com/">food · Sankha Cooray</a> ·
      <a href="https://coffeelab.sankhacooray.com/">Coffee Lab</a>, for espresso, milks and brew ratios.</p>
+  </div>
+  <figure class="about-video">
+    <video src="teaser.mp4" poster="teaser-poster.jpg" controls playsinline preload="none" width="1280" height="720"
+      aria-label="MixLab in 50 seconds: build a drink, see its nutrition, compounds, cautions and taste"></video>
+    <figcaption>MixLab in 50 seconds</figcaption>
+  </figure>
+  </div>
   </div>
 </section>
 
