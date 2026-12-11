@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MixLab — Drink Innovation System</title>
-<meta name="description" content="Explore drink ingredient combinations and instantly see their nutrition, active compounds, caffeine and sugar load, and safety flags for every mix.">
+<title>MixLab: smoothie nutrition calculator with sources</title>
+<meta name="description" content="Build a smoothie, juice, shake or yogurt bowl from 26 ingredients and see calories, sugar, nutrients, active compounds and what studies found, with sources.">
 <link rel="canonical" href="https://mixlab.sankhacooray.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MixLab">
-<meta property="og:title" content="MixLab — Drink Innovation System">
-<meta property="og:description" content="Explore drink ingredient combinations and instantly see their nutrition, active compounds, caffeine and sugar load, and safety flags for every mix.">
+<meta property="og:title" content="MixLab: what is in your smoothie, with sources">
+<meta property="og:description" content="Combine ingredients and see nutrition, active compounds, taste, and what studies found about the mix.">
 <meta property="og:url" content="https://mixlab.sankhacooray.com/">
 <meta property="og:image" content="https://mixlab.sankhacooray.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,8 +19,8 @@
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MixLab — Drink Innovation System">
-<meta name="twitter:description" content="Explore drink ingredient combinations and instantly see their nutrition, active compounds, caffeine and sugar load, and safety flags for every mix.">
+<meta name="twitter:title" content="MixLab: what is in your smoothie, with sources">
+<meta name="twitter:description" content="Combine ingredients and see nutrition, active compounds, taste, and what studies found about the mix.">
 <meta name="twitter:image" content="https://mixlab.sankhacooray.com/og-image.png">
 <meta name="twitter:image:alt" content="MixLab — a green Erlenmeyer flask beside the words ‘Drink Innovation System’.">
 
@@ -36,6 +36,32 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MixLab">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "MixLab",
+  "alternateName": ["MixLab by Sankha Cooray", "mixlab.sankhacooray.com"],
+  "url": "https://mixlab.sankhacooray.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MixLab",
+  "url": "https://mixlab.sankhacooray.com/",
+  "description": "Combine smoothie, juice, shake and yogurt bowl ingredients and see nutrition, active compounds, cautions and evidence-graded findings with references.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Sankha Cooray", "url": "https://sankhacooray.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "food · Sankha Cooray", "url": "https://food.sankhacooray.com/" }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +139,7 @@ button { font: inherit; color: inherit; }
 /* app bar: brand · search · theme · one CTA */
 .topbar { flex: none; padding-top: env(safe-area-inset-top); position: relative; z-index: 30; }
 .bar-in { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 18px; }
-.logo { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--accent); letter-spacing: -.5px; white-space: nowrap; line-height: 1; }
+.logo { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px; color: var(--accent); letter-spacing: -.5px; white-space: nowrap; line-height: 1; }
 .search { position: relative; flex: 1; max-width: 460px; margin: 0 auto; display: flex; align-items: center; }
 .search svg { position: absolute; left: 13px; color: var(--text-muted); pointer-events: none; }
 .search input { width: 100%; height: 40px; border: 0; border-radius: 999px; padding: 0 16px 0 38px; font: inherit; font-size: 14px; color: var(--text); background: var(--surface2); outline: none; }
@@ -343,18 +369,37 @@ body.on-know .main { display: none; }
 @media (max-width: 380px) {
   .types button { padding: 4px 6px; font-size: 11px; }
 }
+
+/* About MixLab: static text in the page, opened from the (i) button in the app bar.
+   It is in the HTML at load, so readers and crawlers see the same words; nothing is hidden from visitors. */
+.static-intro { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 20px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.static-intro.open { display: grid; }
+.about-card { position: relative; width: min(720px, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 26px 28px 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+.static-intro h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--accent); padding-right: 40px; }
+.static-intro p { font-size: 14.5px; line-height: 1.55; color: var(--text-dim); }
+.static-intro a { color: var(--accent); }
+.about-close { position: absolute; top: 14px; right: 14px; }
 </style>
+<noscript><style>
+html, body { height: auto; overflow: auto; }
+.main, .know-view, #scn-footer, .search, .search-open, #knowBtn, #aboutBtn, #theme-toggle, .cta, .about-close { display: none !important; }
+.static-intro { position: static; display: block; padding: 4px 18px 32px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.about-card { max-height: none; overflow: visible; box-shadow: none; }
+</style></noscript>
 </head>
 <body>
 <header class="topbar">
   <div class="bar-in">
-    <div class="logo">MixLab</div>
+    <h1 class="logo">MixLab</h1>
     <div class="search" id="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search ingredients" autocomplete="off" aria-label="Search ingredients">
     </div>
     <button class="iconbtn search-open" id="searchOpen" type="button" aria-label="Search" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="navpill" id="knowBtn" type="button" aria-pressed="false" title="What the numbers and notes rest on">Knowledge</button>
+    <button class="iconbtn" id="aboutBtn" type="button" aria-label="About MixLab" title="About MixLab" aria-expanded="false" aria-controls="about"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.01"/></svg></button>
     <button class="iconbtn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <button class="cta" id="sampleBtn" type="button"><span class="long">Mix a sample drink</span><span class="short">Sample</span></button>
   </div>
@@ -404,8 +449,33 @@ body.on-know .main { display: none; }
   </div>
 </section>
 
+<!-- what the page offers, in static text a crawler reads without running the app -->
+<section class="static-intro" id="about" aria-label="About MixLab">
+  <div class="about-card">
+  <button class="iconbtn about-close" id="aboutClose" type="button" aria-label="Close" title="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2>A smoothie nutrition calculator that shows its sources</h2>
+  <p>MixLab builds a smoothie, juice, shake, coffee or yogurt bowl from 26 ingredients and totals what ends up in the
+     glass: calories, protein, fat, carbohydrate, fibre and sugar, over twenty vitamins and minerals against the FDA
+     daily values, and the active compounds in milligrams. Macros and micros are USDA FoodData Central values for the
+     serving shown. It works as a calorie, sugar and macro calculator for smoothies: the
+     sugar in a mix is compared with the WHO free-sugar guide, and the caffeine with the EFSA single-dose figure.</p>
+  <p>It also reads the combination, not only the sum. Eight pairing rules cover questions such as the turmeric black
+     pepper ratio, how much black pepper with turmeric, matcha and iron absorption, whether coffee blocks iron, and
+     calcium with iron. Seven condition notes look at blood pressure, cholesterol, blood sugar, kidney disease,
+     warfarin, pregnancy and sleep, and the cautions give the guideline number behind each one, including how much
+     cinnamon is too much (the EFSA tolerable daily intake for coumarin in cassia cinnamon). Every finding is worded as
+     what a study found, tagged good, some, weak or association only, and carries a numbered reference you can open —
+     62 of them, listed in the Knowledge view with cards on what is still a guess. A taste panel estimates the five
+     basic tastes plus pungency, astringency and body, and the masking between them.</p>
+  <p>Nothing here is worded as treating, curing or preventing anything, and it is not medical advice. Built and
+     researched by <a href="https://sankhacooray.com/">Sankha Cooray</a>; the references were checked in December 2026.</p>
+  <p>More drink labs: <a href="https://food.sankhacooray.com/">food · Sankha Cooray</a> ·
+     <a href="https://coffeelab.sankhacooray.com/">Coffee Lab</a>, for espresso, milks and brew ratios.</p>
+  </div>
+</section>
+
 <div id="scn-footer"></div>
-<script async src="https://cdn.sankhacooray.com/js/sankha-footer.js" data-site="mixlab.sankhacooray.com" data-tagline="a drink innovation lab · not medical advice"></script>
+<script async src="https://cdn.sankhacooray.com/js/sankha-footer.js" data-site="mixlab.sankhacooray.com" data-tagline="a smoothie nutrition lab · not medical advice"></script>
 
 <script>
 // ====================== INGREDIENT DATABASE ======================
@@ -924,12 +994,34 @@ function addToMix(id) { const m = mix.find(x => x.id === id); if (m) m.qty += 1;
 function removeFromMix(id) { mix = mix.filter(m => m.id !== id); update(); }
 function adjustQty(id, delta) { const m = mix.find(x => x.id === id); if (!m) return; m.qty = Math.max(0.25, Math.round((m.qty + delta) * 4) / 4); update(); }
 
+// ---------- the mix in the URL, so a drink can be linked or shared ----------
+const typeSlug = t => t.toLowerCase().replace(/ /g, '-');
+function readUrl() {
+  const p = new URLSearchParams(location.search);
+  const t = DRINK_TYPES.find(d => typeSlug(d) === (p.get('type') || '').trim().toLowerCase());
+  if (t) currentDrinkType = t;
+  mix = (p.get('mix') || '').split(',').map(s => {
+    const [id, q] = s.trim().split(':');
+    if (!getIng(id)) return null;
+    const qty = Math.min(20, Math.max(0.25, Math.round((parseFloat(q) || 1) * 4) / 4));
+    return { id, qty };
+  }).filter(Boolean);
+}
+function syncUrl() {
+  const url = mix.length
+    ? `${location.pathname}?mix=${mix.map(m => `${m.id}:${+m.qty}`).join(',')}&type=${typeSlug(currentDrinkType)}`
+    : location.pathname;
+  if (url === location.pathname + location.search) return;
+  try { history.replaceState(null, '', url); } catch (e) {}
+}
+
 // ---------- the drink pane ----------
 function update() {
   renderGlass();
   renderVerdict();
   renderDrinkViews();
   renderIngredients();
+  syncUrl();
 }
 
 function renderVerdict() {
@@ -1042,6 +1134,14 @@ new ResizeObserver(() => {
 // search: on phones the field opens over the app bar
 $('searchOpen').onclick = () => { document.querySelector('.topbar').classList.add('searching'); $('q').focus(); };
 $('q').addEventListener('blur', () => { if (!$('q').value) document.querySelector('.topbar').classList.remove('searching'); });
+/* About panel: the (i) button opens it; the close button, a click outside the card or Esc closes it */
+(function(){ const a = document.getElementById('about'), b = document.getElementById('aboutBtn');
+  const set = o => { a.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+  b.addEventListener('click', () => set(!a.classList.contains('open')));
+  document.getElementById('aboutClose').addEventListener('click', () => set(false));
+  a.addEventListener('click', e => { if (e.target === a) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && a.classList.contains('open')) { set(false); e.stopPropagation(); } }, true);
+})();
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); document.querySelector('.topbar').classList.add('searching'); $('q').focus(); return; }
@@ -1368,7 +1468,7 @@ $('sampleBtn').onclick = mixSample;
   b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label()})})();
 
 // Boot
-renderCategories(); renderDrinkTypes(); update();
+readUrl(); renderCategories(); renderDrinkTypes(); update();
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => {

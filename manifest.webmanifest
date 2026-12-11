@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "MixLab — Drink Innovation System",
+  "name": "MixLab — smoothie nutrition calculator",
   "short_name": "MixLab",
-  "description": "Explore drink ingredient combinations and instantly see their nutrition, active compounds, caffeine and sugar load, and safety flags for every mix.",
+  "description": "Build a smoothie, juice, shake, coffee or yogurt bowl from 26 ingredients and see its nutrition, active compounds, taste and what studies found, with sources.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
