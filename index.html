@@ -478,6 +478,10 @@ html, body { height: auto; overflow: auto; }
 <script async src="https://cdn.sankhacooray.com/js/sankha-footer.js" data-site="mixlab.sankhacooray.com" data-tagline="a smoothie nutrition lab · not medical advice"></script>
 
 <script>
+// Analytics: custom events (plan in the SEO Studio Analytics tab). No-op unless the shared tag set up gtag.
+function scTrack(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
+const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9_]+/g, '-').replace(/^-+|-+$/g, '');
+
 // ====================== INGREDIENT DATABASE ======================
 // Macros and micros: USDA FoodData Central values for the serving shown (`fdc` = FDC ID; SR Legacy unless noted).
 // Matcha has no generic USDA entry and uses Japan's Standard Tables of Food Composition (item 16035).
@@ -939,7 +943,9 @@ function renderCategories() {
   const cats = ['All', ...new Set(INGREDIENTS.map(i => i.cat))];
   $('cats').innerHTML = cats.map(c => `<button class="pill${c === currentCategory ? ' on' : ''}" data-cat="${c}">${c}</button>`).join('');
 }
-$('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; currentCategory = b.dataset.cat; ui.page = 0; renderCategories(); renderIngredients(); };
+$('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return;
+  if (b.dataset.cat !== currentCategory) scTrack("select_content", { content_type: "category", content_id: slugOf(b.dataset.cat), method: "pill" });
+  currentCategory = b.dataset.cat; ui.page = 0; renderCategories(); renderIngredients(); };
 
 function renderIngredients() {
   const q = $('q').value.trim().toLowerCase();
@@ -954,8 +960,13 @@ function renderIngredients() {
   }).join('') : `<div class="p-empty">No ingredients match “${q.replace(/</g, '&lt;')}”</div>`;
   paginate();
 }
-$('tiles').onclick = e => { const b = e.target.closest('[data-add]'); if (b) addToMix(b.dataset.add); };
+$('tiles').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return;
+  if (!mix.some(m => m.id === b.dataset.add)) scTrack("select_content", { content_type: "ingredient", content_id: b.dataset.add, method: $('q').value.trim() ? "search" : "tile" });   // first add only, not every +
+  addToMix(b.dataset.add); };
 $('q').addEventListener('input', () => { ui.page = 0; if (ui.know) setKnow(false); renderIngredients(); });
+// one search event per committed query (Enter or leaving the field), never per keystroke
+$('q').addEventListener('change', () => { const term = $('q').value.trim().slice(0, 100); if (!term) return;
+  scTrack("search", { search_term: term, result: $('tiles').querySelector('.p-empty') ? "empty" : "ok" }); });
 
 /* split a grid's items into pages that fit its box; data-stretch grows rows to fill */
 function fitPages(root, pager, key) {
@@ -987,7 +998,9 @@ new ResizeObserver(() => paginate()).observe($('tiles'));
 function renderDrinkTypes() {
   $('types').innerHTML = DRINK_TYPES.map(d => `<button role="tab" class="${d === currentDrinkType ? 'on' : ''}" data-type="${d}">${d}</button>`).join('');
 }
-$('types').onclick = e => { const b = e.target.closest('[data-type]'); if (b) { currentDrinkType = b.dataset.type; renderDrinkTypes(); update(); } };
+$('types').onclick = e => { const b = e.target.closest('[data-type]'); if (b) {
+  if (b.dataset.type !== currentDrinkType) scTrack("select_content", { content_type: "drink", content_id: typeSlug(b.dataset.type), method: "pill" });
+  currentDrinkType = b.dataset.type; renderDrinkTypes(); update(); } };
 
 // ---------- mix management ----------
 function addToMix(id) { const m = mix.find(x => x.id === id); if (m) m.qty += 1; else mix.push({ id, qty: 1 }); update(); }
@@ -1120,7 +1133,9 @@ function setDrinkView(v) {
   $('dviews').querySelectorAll('.dv').forEach(el => el.classList.toggle('on', el.dataset.dv === v));
   fitDrinkView();
 }
-$('dtabs').onclick = e => { const b = e.target.closest('[data-dv]'); if (b) setDrinkView(b.dataset.dv); };
+$('dtabs').onclick = e => { const b = e.target.closest('[data-dv]'); if (!b) return;
+  if (b.dataset.dv !== ui.view) scTrack("select_content", { content_type: "tab", content_id: b.dataset.dv, method: "tab" });
+  setDrinkView(b.dataset.dv); };
 $('verdict').onclick = e => { if (e.target.closest('#clearBtn')) { mix = []; ui.lp = {}; update(); } };
 
 // narrow screens: the glass takes ~34% of the card's width
@@ -1428,8 +1443,8 @@ function setKnow(on, topic) {
   $('knowBtn').setAttribute('aria-pressed', String(on));
   if (on) renderKnow(); else { paginate(); fitDrinkView(); }
 }
-$('knowBtn').onclick = () => setKnow(!ui.know);
-$('kTopics').onclick = e => { const b = e.target.closest('[data-kt]'); if (b) { ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
+$('knowBtn').onclick = () => { if (!ui.know) scTrack("select_content", { content_type: "panel", content_id: "knowledge", method: "button" }); setKnow(!ui.know); };
+$('kTopics').onclick = e => { const b = e.target.closest('[data-kt]'); if (b) { if (b.dataset.kt !== ui.kTopic) scTrack("select_content", { content_type: "topic", content_id: slugOf(b.dataset.kt), method: "pill" }); ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
 $('kPager').onclick = e => { const b = e.target.closest('[data-page]'); if (b) { ui.kPage = +b.dataset.page; fitKnow(); } };
 function turnKnow(d) { const p = ui.kPage + d; if (p < 0 || p >= ($('kPager').children.length || 1)) return; ui.kPage = p; fitKnow(); }
 function stepKnowTopic(d) { const i = K_TOPICS.indexOf(ui.kTopic) + d; if (i < 0 || i >= K_TOPICS.length) return; ui.kTopic = K_TOPICS[i]; ui.kPage = 0; renderKnow(); }
@@ -1439,7 +1454,8 @@ new ResizeObserver(() => { if (ui.know) fitKnow(); }).observe($('kFacts'));
 new ResizeObserver(() => { if (ui.know) fitKnow(); }).observe($('kRefs'));
 narrowMQ.addEventListener('change', () => { if (narrowMQ.matches && ui.know) setKnow(false); });
 // the "Sources" links in the drink tabs open the matching topic
-$('dviews').addEventListener('click', e => { const b = e.target.closest('[data-know]'); if (b) setKnow(true, b.dataset.know); });
+$('dviews').addEventListener('click', e => { const b = e.target.closest('[data-know]'); if (!b) return;
+  scTrack("select_content", { content_type: "panel", content_id: "knowledge", method: "link" }); setKnow(true, b.dataset.know); });
 
 // App-bar CTA: load a sample drink (cycles through a few classic combos)
 const SAMPLE_MIXES = [
@@ -1453,6 +1469,7 @@ let sampleIdx = -1;
 function mixSample() {
   sampleIdx = (sampleIdx + 1) % SAMPLE_MIXES.length;
   const s = SAMPLE_MIXES[sampleIdx];
+  scTrack("select_content", { content_type: "recipe", content_id: "sample-" + typeSlug(s.type), method: "button" });
   mix = s.items.filter(([id]) => getIng(id)).map(([id, qty]) => ({ id, qty }));
   currentDrinkType = s.type;
   if (ui.know) setKnow(false);
