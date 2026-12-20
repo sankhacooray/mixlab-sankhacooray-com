@@ -193,7 +193,7 @@ button { font: inherit; color: inherit; }
 .lpager button.on::before { background: var(--accent); }
 
 /* mix rows */
-.mrow { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 26px; align-items: center; gap: 8px; min-height: 34px; padding: 2px 8px; border-radius: 10px; background: var(--surface2); }
+.mrow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 26px; align-items: center; gap: 8px; min-height: 34px; padding: 2px 8px; border-radius: 10px; background: var(--surface2); }
 .mrow .em { font-size: 18px; text-align: center; }
 .mrow .nm { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
 .qty { display: flex; align-items: center; gap: 3px; }
@@ -268,7 +268,15 @@ button { font: inherit; color: inherit; }
 .pill:hover { color: var(--text); }
 .pill.on { color: var(--text); background: var(--accent-soft); font-weight: 600; }
 .tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-rows: 64px; gap: 8px; align-content: start; overflow: hidden; }
-.tile { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; align-items: center; gap: 10px; padding: 0 10px 0 12px; border-radius: 12px; background: var(--surface2); transition: background-color .15s; }
+.tile { display: grid; grid-template-columns: auto minmax(0, 1fr) 30px; align-items: center; gap: 12px; padding: 0 10px 0 0; border-radius: 12px; background: var(--surface2); transition: background-color .15s; overflow: hidden; }
+.tile .pic { align-self: stretch; aspect-ratio: 1; height: 100%; min-height: 44px; }
+.ph { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--surface); }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph .em { display: none; } .ph.noimg img { display: none; } .ph.noimg .em { display: block; }
+.mrow .pic { width: 26px; height: 26px; border-radius: 50%; }
+.glass-container:has(.typepic) { display: block; }
+.typepic { margin: 0 auto; position: relative; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 26px rgba(0, 0, 0, .14); }
+.typepic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile:hover { background: var(--card-hover); }
 .tile.in { background: var(--accent-soft); }
 .tile.off { display: none; }
@@ -346,14 +354,14 @@ body.on-know .main { display: none; }
   .d-tabs button { flex: 1; text-align: center; padding: 6px 1px; font-size: 11.5px; }
   .t-sum { font-size: 18px; }
   .mrow { grid-template-columns: 20px minmax(0, 1fr) 22px; grid-template-areas: "em nm x" "em qty x"; gap: 1px 6px; padding: 4px 6px; }
-  .mrow .em { grid-area: em; } .mrow .nm { grid-area: nm; } .mrow .qty { grid-area: qty; justify-self: start; } .mrow .x { grid-area: x; }
-  .mrow .em { font-size: 15px; } .mrow .nm { font-size: 12.5px; }
+  .mrow .em, .mrow .pic { grid-area: em; } .mrow .nm { grid-area: nm; } .mrow .qty { grid-area: qty; justify-self: start; } .mrow .x { grid-area: x; }
+  .mrow .em { font-size: 15px; } .mrow .pic { width: 20px; height: 20px; } .mrow .nm { font-size: 12.5px; }
   .qty button, .mrow .x { width: 22px; height: 22px; font-size: 13px; }
   .qty .v { min-width: 30px; } .qty .vs { display: none; }
   .d-tabs button .badge { min-width: 15px; height: 15px; margin-left: 3px; font-size: 9.5px; }
   .t-radar .lab { font-size: 15px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 54px; gap: 7px; }
-  .tile { grid-template-columns: 24px minmax(0, 1fr) 28px; gap: 8px; padding: 0 8px; }
+  .tile { grid-template-columns: auto minmax(0, 1fr) 28px; gap: 8px; padding: 0 8px 0 0; }
   .tile .em { font-size: 18px; } .tile .nm { font-size: 13px; } .tile .meta { display: none; }
   .pills { gap: 5px; } .pill { height: 26px; padding: 0 10px; font-size: 12px; }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto 36px 30px; gap: 6px; font-size: 12px; }
@@ -403,6 +411,28 @@ body.on-know .main { display: none; }
   .about-card:has(.about-grid) { width: min(1180px, 100%); }
   .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; }
 }
+
+/* ---------- edge tab bars (as in Coffee Lab): each tab group is one strip joined to its card's top or bottom edge ---------- */
+.drinkside { --et: 14px; --eb: 14px; --ex: 16px; }
+.picker { --et: 14px; --ex: 16px; }
+:is(#types, #dtabs, #cats).edgebar { flex: none; align-self: stretch; display: flex; flex-wrap: nowrap; justify-content: stretch; gap: 0; max-width: none;
+  padding: 0; background: var(--surface2); box-shadow: none; overflow-x: auto; scrollbar-width: none;
+  border-radius: 15px 15px 0 0; margin: calc(-1 * var(--et)) calc(-1 * var(--ex)) 0; }
+:is(#types, #dtabs, #cats).edgebar::-webkit-scrollbar { display: none; }
+:is(#types, #dtabs, #cats).edgebar.bottom { border-radius: 0 0 15px 15px; margin: 0 calc(-1 * var(--ex)) calc(-1 * var(--eb)); }
+:is(#types, #dtabs, #cats).edgebar > button { all: unset; box-sizing: border-box; flex: 1 0 auto; height: 44px; padding: 0 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; line-height: 1; color: var(--text-dim);
+  white-space: nowrap; cursor: pointer; border-radius: 0; box-shadow: none; transition: background-color .15s, color .15s; }
+:is(#types, #dtabs, #cats).edgebar > button:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+:is(#types, #dtabs, #cats).edgebar > button:is(.on, [aria-selected="true"]) { color: var(--accent); font-weight: 600; background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: none; }
+:is(#types, #dtabs, #cats).edgebar > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 899px) {
+  .drinkside { --et: 10px; --eb: 12px; --ex: 12px; }
+  .picker { --et: 10px; --ex: 10px; }
+  :is(#types, #dtabs, #cats).edgebar > button { height: 40px; padding: 0 10px; font-size: 12.5px; }
+  #types.edgebar, #dtabs.edgebar { justify-self: stretch; }
+  #cats.edgebar { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}
 </style>
 <noscript><style>
 html, body { height: auto; overflow: auto; }
@@ -430,7 +460,7 @@ html, body { height: auto; overflow: auto; }
 <main class="main">
   <!-- your drink: the answer -->
   <section class="card drinkside" id="drinkside">
-    <div class="types" id="types" role="tablist" aria-label="Drink type"></div>
+    <div class="types edgebar" id="types" role="tablist" aria-label="Drink type"></div>
     <div class="verdict idle" id="verdict" aria-live="polite"></div>
     <div class="glass-container" id="glassContainer"></div>
     <div class="d-views" id="dviews">
@@ -440,7 +470,7 @@ html, body { height: auto; overflow: auto; }
       <div class="dv" data-dv="health" id="healthView"></div>
       <div class="dv" data-dv="taste" id="tasteView"></div>
     </div>
-    <div class="d-tabs" id="dtabs" role="tablist" aria-label="Drink details">
+    <div class="d-tabs edgebar bottom" id="dtabs" role="tablist" aria-label="Drink details">
       <button role="tab" data-dv="mix" aria-selected="true">Mix</button>
       <button role="tab" data-dv="nutri" aria-selected="false">Nutrition</button>
       <button role="tab" data-dv="comp" aria-selected="false">Compounds</button>
@@ -451,7 +481,7 @@ html, body { height: auto; overflow: auto; }
 
   <!-- the ingredient picker -->
   <section class="card picker">
-    <div class="pills" id="cats"></div>
+    <div class="pills edgebar" id="cats"></div>
     <div class="tiles" id="tiles" data-stretch="78"></div>
     <div class="pager" id="pager"></div>
   </section>
@@ -980,6 +1010,10 @@ $('cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) ret
   if (b.dataset.cat !== currentCategory) scTrack("select_content", { content_type: "category", content_id: slugOf(b.dataset.cat), method: "pill" });
   currentCategory = b.dataset.cat; ui.page = 0; renderCategories(); renderIngredients(); };
 
+// Ingredient photos (img/ing/<id>.jpg, drawn with Draw Things, approved in Media Studio); the emoji stays as the fallback.
+const ingPic = (i, cls) => `<span class="${cls} ph"><img src="img/ing/${i.id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="em">${i.emoji}</span></span>`;
+const TYPE_PIC = { Smoothie: 'smoothie', 'Yogurt Bowl': 'bowl', Coffee: 'coffee', Juice: 'juice', Shake: 'shake' };
+
 function renderIngredients() {
   const q = $('q').value.trim().toLowerCase();
   let items = INGREDIENTS;
@@ -987,7 +1021,7 @@ function renderIngredients() {
   if (q) items = items.filter(i => (i.name + ' ' + i.cat + ' ' + i.findings.map(f => f.t).join(' ')).toLowerCase().includes(q));
   $('tiles').innerHTML = items.length ? items.map(i => {
     const m = mix.find(x => x.id === i.id);
-    return `<div class="tile${m ? ' in' : ''}" title="${i.name} · ${i.serving}"><span class="em">${i.emoji}</span>
+    return `<div class="tile${m ? ' in' : ''}" title="${i.name} · ${i.serving}">${ingPic(i, 'pic')}
       <span class="nm">${i.name}<span class="meta">${i.macros.cal} kcal · ${i.serving.split('(')[0].trim()}${m ? ` · <span class="n">×${m.qty}</span>` : ''}</span></span>
       <button class="add" data-add="${i.id}" aria-label="Add ${i.name}">+</button></div>`;
   }).join('') : `<div class="p-empty">No ingredients match “${q.replace(/</g, '&lt;')}”</div>`;
@@ -1090,7 +1124,7 @@ function renderDrinkViews() {
   const a = analyze(), t = a.totals;
   // Mix
   $('mixList').innerHTML = mix.map(m => { const i = getIng(m.id);
-    return `<div class="mrow"><span class="em">${i.emoji}</span><span class="nm">${i.name}</span>
+    return `<div class="mrow">${ingPic(i, 'pic')}<span class="nm">${i.name}</span>
       <span class="qty"><button data-q="${m.id}" data-d="-0.25" aria-label="Less ${i.name}">−</button><span class="v" title="${m.qty}× ${i.serving}">${m.qty}×<span class="vs"> ${i.serving.split('(')[0].trim()}</span></span><button data-q="${m.id}" data-d="0.25" aria-label="More ${i.name}">+</button></span>
       <button class="x" data-rm="${m.id}" aria-label="Remove ${i.name}">✕</button></div>`; }).join('');
   // Nutrition: six macro tiles, then micronutrients by % of the FDA daily value
@@ -1221,6 +1255,10 @@ function renderGlass() {
   let col = { r: 0, g: 0, b: 0 };
   items.forEach(x => { const c = hexToRgb(x.ing.color), w = x.ing.g * x.q / (totalG || 1); col.r += c.r * w; col.g += c.g * w; col.b += c.b * w; });
   const rgb = (k, a = 1) => `rgba(${Math.min(255, Math.round(col.r * k))},${Math.min(255, Math.round(col.g * k))},${Math.min(255, Math.round(col.b * k))},${a})`;
+  if (!totalG && TYPE_PIC[currentDrinkType]) {   // nothing added yet: a photo of the drink type
+    $('glassContainer').innerHTML = `<figure class="typepic"><img src="img/type/${TYPE_PIC[currentDrinkType]}.jpg" alt="A ${currentDrinkType.toLowerCase()}" onerror="this.parentNode.remove()"></figure>`;
+    if ($('glassContainer').querySelector('img')) return;
+  }
   const fill = totalG ? Math.max(.08, Math.min(.92, totalG / C.cap)) : 0;
   const innerTop = C.top + 6, innerBot = C.bot - (C.kind === 'bowl' ? 6 : 12);
   const yFill = innerBot - fill * (innerBot - innerTop);

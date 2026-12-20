@@ -1,4 +1,4 @@
-const CACHE = "mixlab-v11";
+const CACHE = "mixlab-v13";
 const ASSETS = [
   "./",
   "./index.html",
